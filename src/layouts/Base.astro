@@ -1,0 +1,74 @@
+---
+// 共用外壳：顶部导航、页脚、样式。所有页面都套这个布局。
+import '../styles/global.css';
+import { SITE, NAV } from '../lib/util';
+
+interface Props { title?: string; description?: string }
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · 新墨西哥华人信息平台`;
+const path = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(path, Astro.site)}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:locale" content="zh_CN">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><b>{SITE.name}</b><span>{SITE.domain}</span></a>
+    <nav>
+      <button class="menu-btn" aria-label="打开菜单" aria-controls="menu">☰ 栏目</button>
+      <ul id="menu">
+        {NAV.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<slot name="hero" />
+
+<main class="wrap">
+  <slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>{SITE.name}</b>
+        <p>新墨西哥州华人中文信息平台。内容由 AI 协助整理，经人工核实后发布。</p>
+      </div>
+      <div>
+        栏目
+        <ul>{NAV.slice(0, 4).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        &nbsp;
+        <ul>{NAV.slice(4).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      本站信息仅供参考。报税、移民、医保、法律相关内容请以政府官方网站和专业人士意见为准。
+      © {new Date().getFullYear()} {SITE.name} {SITE.domain} · <a href="/privacy/">隐私政策</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => menu?.classList.toggle('open'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+</body>
+</html>

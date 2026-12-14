@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+const list = (await getCollection('articles', ({ data }) => data.section === 'guides')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="生活指南" description="新墨西哥生活办事指南：驾照、报税、医保、租房、选民登记、新移民入门。">
+  <div class="page-head" slot="hero">
+    <div class="wrap"><h1>生活指南</h1><p>办事一步步来。每篇都附官方链接和最后核实日期。</p></div>
+  </div>
+  <section>
+    <div class="grid">{list.map((a) => <ArticleCard article={a} />)}</div>
+    <div class="tip"><b>小提示：</b>到 MVD 办驾照时，中文证件必须附上完整的英文翻译，并由译者签名认证。译者不需要特别资质，但要写明姓名和联系方式。<a href="/guides/drivers-license/">详见驾照指南 →</a></div>
+  </section>
+</Base>

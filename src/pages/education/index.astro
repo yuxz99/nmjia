@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import DirectoryTable from '../../components/DirectoryTable.astro';
+const articles = (await getCollection('articles', ({ data }) => data.section === 'education')).sort((a, b) => a.data.order - b.data.order);
+const dir = await getCollection('directory', ({ data }) => ['中文学校', '国际学生服务', '学生会'].includes(data.category));
+---
+<Base title="教育" description="新墨西哥中文学校、UNM 和 NMSU 留学生信息、K-12 择校。">
+  <div class="page-head" slot="hero">
+    <div class="wrap"><h1>教育</h1><p>中文学校、UNM 和 NMSU 留学生信息、K-12 择校。</p></div>
+  </div>
+  <section>
+    {articles.length > 0 && <><h2 class="sub-h">教育指南</h2><div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div></>}
+    <h2 class="sub-h">学校与学生组织</h2>
+    <DirectoryTable entries={dir} />
+  </section>
+</Base>

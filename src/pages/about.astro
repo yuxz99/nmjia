@@ -1,0 +1,21 @@
+---
+// 单页模板
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/util';
+---
+<Base title="关于 · 投稿" description="关于新墨之家，以及如何提交活动和商家信息。">
+  <div class="page-head" slot="hero">
+    <div class="wrap"><h1>关于 · 投稿</h1><p>新墨之家 {SITE.domain}：新墨西哥州华人中文信息平台。</p></div>
+  </div>
+  <article class="prose">
+    <h2>我们做什么</h2>
+    <p>整理新墨西哥本地的活动、办事指南、新闻和华人商家信息，用中文写清楚，每条都附上官方或原始链接。内容由 AI 协助整理，经人工核实后发布。</p>
+    <h2>提交活动或商家</h2>
+    <p>您知道的华人活动、新开的店、学校或社团，都欢迎告诉我们。请附上主办方或商家的网页链接，方便核实。</p>
+    <p><a class="go" href={SITE.submitForm} target="_blank" rel="noopener">填写投稿表 →</a></p>
+    <h2>订阅简报</h2>
+    <p>每月一封中文邮件，汇总活动和新指南。<a href={SITE.newsletter} target="_blank" rel="noopener">订阅 →</a></p>
+    <h2>发现错误？</h2>
+    <p>信息有误或已过时，请通过投稿表告诉我们，我们会尽快更正。</p>
+  </article>
+</Base>

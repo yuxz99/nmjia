@@ -1,0 +1,16 @@
+{
+  "name": "nmjia",
+  "version": "1.0.0",
+  "description": "新墨之家 nmjia.org 新墨西哥华人中文信息平台",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "type": "module",
+  "private": true
+}

@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '../../components/ArticlePage.astro';
+
+export async function getStaticPaths() {
+  const list = await getCollection('articles', ({ data }) => data.section === 'guides');
+  return list.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+---
+<ArticlePage article={article} />

@@ -1,0 +1,34 @@
+---
+// 新闻周报模板
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { cnDate } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const issues = await getCollection('news');
+  return issues.map((issue) => ({ params: { id: issue.id }, props: { issue } }));
+}
+const { issue } = Astro.props;
+const { Content } = await render(issue);
+---
+<Base title={`新闻摘要 ${issue.data.title}`}>
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="/">首页</a> › <a href="/news/">新闻摘要</a></div>
+      <h1>{issue.data.title}</h1>
+      <p>{cnDate(issue.data.date)} · 共 {issue.data.items.length} 条</p>
+    </div>
+  </div>
+  <section>
+    <div class="card">
+      {issue.data.items.map((i) => (
+        <div class="news-item">
+          <span class="meta">{i.source}{i.published ? ` · ${i.published}` : ''}</span>
+          <h3><a href={i.url} target="_blank" rel="noopener">{i.title}</a></h3>
+          <p class="meta">{i.summary} <a href={i.url} target="_blank" rel="noopener">阅读原文 →</a></p>
+        </div>
+      ))}
+    </div>
+    <div class="prose"><Content /></div>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+// 活动模板的详情页
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { cnDate, mapsUrl } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+const { event } = Astro.props;
+const e = event.data;
+const { Content } = await render(event);
+const where = [e.venue, e.address, e.city, 'NM'].filter(Boolean).join(' ');
+---
+<Base title={e.title} description={`${e.city} · ${e.venue}`}>
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="/">首页</a> › <a href="/events/">本地活动</a></div>
+      <h1>{e.title}</h1>
+      <p>{e.dateTBD || !e.date ? '日期待定' : cnDate(e.date)}{e.time ? ` · ${e.time}` : ''} · {e.city}</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <dt>日期</dt><dd>{e.dateTBD || !e.date ? '待主办方公布' : cnDate(e.date)}{e.time ? `，${e.time}` : ''}</dd>
+    <dt>地点</dt><dd><a href={mapsUrl(where)} target="_blank" rel="noopener">{e.venue}{e.address ? `，${e.address}` : ''}</a></dd>
+    {e.price && <><dt>费用</dt><dd>{e.price}</dd></>}
+    <dt>主办方信息</dt><dd><a href={e.link} target="_blank" rel="noopener">{e.source} →</a></dd>
+  </dl>
+  <article class="prose">
+    <Content />
+    <p class="verified">
+      最后核实：{cnDate(e.verified)}{e.status === '需再核实' ? '（部分信息来自第三方，出发前请到主办方页面确认）' : ''}。
+    </p>
+  </article>
+</Base>

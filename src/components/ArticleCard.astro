@@ -1,0 +1,29 @@
+---
+// 生活指南、旅游打卡、教育文章共用的卡片
+import type { CollectionEntry } from 'astro:content';
+interface Props { article: CollectionEntry<'articles'> }
+const { article } = Astro.props;
+const a = article.data;
+const href = `/${a.section}/${article.id}/`;
+---
+{a.section === 'travel' ? (
+  <article class="card spot">
+    <div class={`pic ${a.hero ?? 'p-plaza'}`}>{a.label}</div>
+    <div class="body">
+      {(a.place || (a.city && a.city !== '其他')) && <span class="tag city">{a.place ?? a.city}</span>}
+      <h3><a href={href}>{a.title}</a></h3>
+      <p>{a.summary}</p>
+      {a.tip && <div class="when">{a.tip}</div>}
+      <a class="go" href={href}>看攻略 →</a>
+      <a class="go" href={a.links[0].url} target="_blank" rel="noopener" style="margin-left:14px">官网 →</a>
+    </div>
+  </article>
+) : (
+  <article class="card guide">
+    <div class="icon">{a.label}</div>
+    {(a.place || (a.city && a.city !== '其他')) && <span class="tag city">{a.place ?? a.city}</span>}
+    <h3><a href={href}>{a.title}</a></h3>
+    <p>{a.summary}</p>
+    <a class="go" href={href}>阅读 →</a>
+  </article>
+)}

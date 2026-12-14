@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+const list = (await getCollection('articles', ({ data }) => data.section === 'travel')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="新墨旅游打卡" description="新墨西哥值得一去的景点、打卡点和季节提示。">
+  <div class="page-head" slot="hero">
+    <div class="wrap"><h1>新墨旅游打卡</h1><p>Land of Enchantment · 魅力之州</p></div>
+  </div>
+  <section>
+    <div class="grid">{list.map((a) => <ArticleCard article={a} />)}</div>
+    <div class="seasons">
+      <div class="season"><b>春</b>风大，适合白沙和洞窟</div>
+      <div class="season"><b>夏</b>午后常有雷阵雨，早出门</div>
+      <div class="season"><b>秋</b>热气球节、烤辣椒香味，最佳季节</div>
+      <div class="season"><b>冬</b>Taos 和 Santa Fe 滑雪，圣诞纸灯笼</div>
+    </div>
+    <p class="meta" style="margin-top:12px">门票、开放时间和预约规定经常变化，出发前请查看景点官网。</p>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+// 目录模板：商家、学校、学生会、社团
+import type { CollectionEntry } from 'astro:content';
+import { mapsUrl } from '../lib/util';
+interface Props { entries: CollectionEntry<'directory'>[] }
+const order = ['超市', '餐馆', '中文学校', '国际学生服务', '学生会', '社团'];
+// 已核实的排前面，再按类型、城市、名称排序
+const entries = [...Astro.props.entries].sort((a, b) =>
+  (a.data.status === '已核实' ? 0 : 1) - (b.data.status === '已核实' ? 0 : 1) ||
+  order.indexOf(a.data.category) - order.indexOf(b.data.category) ||
+  a.data.city.localeCompare(b.data.city) || a.data.name.localeCompare(b.data.name));
+const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address} ${d.city} NM`;
+---
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>名称</th><th>类型</th><th>城市</th><th>地址</th><th>说明</th></tr></thead>
+    <tbody>
+      {entries.map(({ data: d }) => (
+        <tr>
+          <td>
+            <a href={d.website ?? mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.name}</a>
+            {d.status === '需再核实' && <><br /><span class="tag tba">待核实</span></>}
+          </td>
+          <td>{d.category}</td>
+          <td>{d.city}</td>
+          <td>{d.address ? <a href={mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.address}</a> : '—'}</td>
+          <td>
+            {d.note}
+            {d.phone && <><br /><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></>}
+            {d.email && <><br /><a href={`mailto:${d.email}`}>{d.email}</a></>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

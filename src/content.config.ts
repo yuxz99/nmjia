@@ -1,0 +1,89 @@
+// 内容结构：每种模板的必填字段都在这里定义。
+// AI 或编辑新增文件时漏填必填项，`npm run build` 会报错，网站不会发布。
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const city = z.enum(['Albuquerque', 'Santa Fe', 'Las Cruces', '全州', '其他']);
+const status = z.enum(['已核实', '需再核实']);
+const link = z.object({ label: z.string(), url: z.url() });
+
+// 1. 活动模板
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z
+    .object({
+      title: z.string(),
+      date: z.coerce.date().optional(), // 活动日期；未公布时留空并设 dateTBD: true
+      dateTBD: z.boolean().default(false),
+      time: z.string().optional(), // 例如 "下午 1:00–2:30"
+      city,
+      venue: z.string(),
+      address: z.string().optional(),
+      price: z.string().optional(), // 例如 "免费"、"$34–$99"
+      link: z.url(), // 主办方或售票页面，必填
+      source: z.string(), // 信息来源名称
+      verified: z.coerce.date(), // 最后核实日期，必填
+      status,
+    })
+    .refine((e) => e.date || e.dateTBD, { message: '活动要么填 date，要么设 dateTBD: true' }),
+});
+
+// 2. 文章模板：生活指南、旅游打卡、教育共用
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    section: z.enum(['guides', 'travel', 'education']),
+    label: z.string(), // 卡片上的小标签，例如 "驾照 · MVD"
+    summary: z.string(),
+    city: city.optional(),
+    place: z.string().optional(), // 显示在卡片上的地点，例如 "Alamogordo 附近"；填了就代替 city
+    tip: z.string().optional(), // 打卡点或提醒，显示在卡片上
+    hero: z.string().optional(), // 旅游卡片的配色，例如 "p-balloon"
+    order: z.number().default(100),
+    links: z.array(link).min(1), // 官方链接，至少一个
+    verified: z.coerce.date(),
+  }),
+});
+
+// 3. 新闻周报模板：每期一个文件，包含若干条摘要
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(), // 例如 "2026 年 12 月第 2 周"
+    date: z.coerce.date(),
+    items: z
+      .array(
+        z.object({
+          title: z.string(), // 中文标题
+          summary: z.string(), // 两三句中文摘要，不转载全文
+          source: z.string(),
+          published: z.string().optional(),
+          url: z.url(), // 原文链接，必填
+        }),
+      )
+      .min(1),
+  }),
+});
+
+// 4. 目录模板：商家、学校、学生会、社团
+const directory = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/directory' }),
+  schema: z
+    .object({
+      name: z.string(),
+      category: z.enum(['超市', '餐馆', '中文学校', '国际学生服务', '学生会', '社团']),
+      city,
+      address: z.string().optional(),
+      phone: z.string().optional(),
+      email: z.string().optional(),
+      website: z.url().optional(),
+      note: z.string().optional(),
+      verified: z.coerce.date(),
+      status,
+    })
+    .refine((d) => d.website || d.address, { message: '至少要有官网或地址（地址会自动链接到地图）' }),
+});
+
+export const collections = { events, articles, news, directory };

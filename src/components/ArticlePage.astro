@@ -1,0 +1,29 @@
+---
+// 文章模板的详情页：生活指南、旅游打卡、教育共用
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { cnDate } from '../lib/util';
+interface Props { article: CollectionEntry<'articles'> }
+const { article } = Astro.props;
+const a = article.data;
+const { Content } = await render(article);
+const sectionName = { guides: '生活指南', travel: '旅游打卡', education: '教育' }[a.section];
+---
+<Base title={a.title} description={a.summary}>
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="/">首页</a> › <a href={`/${a.section}/`}>{sectionName}</a></div>
+      <h1>{a.title}</h1>
+      <p>{a.summary}</p>
+    </div>
+  </div>
+  <article class="prose">
+    <Content />
+    <h2>官方链接</h2>
+    <ul class="links">
+      {a.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} →</a></li>)}
+    </ul>
+    <p class="verified">最后核实：{cnDate(a.verified)}。信息仅供参考，以官方公布为准。</p>
+  </article>
+</Base>

@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EventCard from '../components/EventCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import DirectoryTable from '../components/DirectoryTable.astro';
+import { SITE, isUpcoming } from '../lib/util';
+
+const events = (await getCollection('events', ({ data }) => isUpcoming(data)))
+  .sort((a, b) => (a.data.date?.valueOf() ?? Infinity) - (b.data.date?.valueOf() ?? Infinity))
+  .slice(0, 6);
+const latestNews = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const guides = articles.filter((a) => a.data.section === 'guides').slice(0, 4);
+const travel = articles.filter((a) => a.data.section === 'travel').slice(0, 6);
+const dir = await getCollection('directory');
+const verifiedFirst = (a: typeof dir[number], b: typeof dir[number]) => (a.data.status === '已核实' ? 0 : 1) - (b.data.status === '已核实' ? 0 : 1);
+const schools = dir.filter((d) => ['中文学校', '国际学生服务', '学生会'].includes(d.data.category)).sort(verifiedFirst).slice(0, 4);
+const shops = dir.filter((d) => ['超市', '餐馆'].includes(d.data.category)).sort(verifiedFirst).slice(0, 5);
+---
+<Base>
+  <div class="hero" slot="hero">
+    <div class="wrap">
+      <h1>新墨西哥华人的<br>中文生活信息站</h1>
+      <p>Albuquerque、Santa Fe、Las Cruces 的活动、办事指南和本地资讯，每周更新。</p>
+      <div class="chips">
+        <a class="chip" href="/events/">本周活动</a>
+        <a class="chip" href="/guides/">驾照怎么办</a>
+        <a class="chip" href="/directory/">中餐和亚洲超市</a>
+        <a class="chip" href="/travel/">新墨打卡地</a>
+        <a class="chip" href="/about/">提交活动</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="events">
+    <div class="sec-head"><h2>本地活动<small>每周更新</small></h2><a class="more" href="/events/">全部活动 →</a></div>
+    <div class="grid">{events.map((e) => <EventCard event={e} />)}</div>
+  </section>
+
+  {latestNews && (
+    <section id="news">
+      <div class="sec-head"><h2>本地新闻摘要<small>{latestNews.data.title}</small></h2><a class="more" href="/news/">往期 →</a></div>
+      <div class="card">
+        {latestNews.data.items.slice(0, 3).map((i) => (
+          <div class="news-item">
+            <span class="meta">{i.source}{i.published ? ` · ${i.published}` : ''}</span>
+            <h3><a href={i.url} target="_blank" rel="noopener">{i.title}</a></h3>
+            <p class="meta">{i.summary} <a href={i.url} target="_blank" rel="noopener">阅读原文 →</a></p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section id="guides">
+    <div class="sec-head"><h2>生活指南<small>办事一步步来</small></h2><a class="more" href="/guides/">全部指南 →</a></div>
+    <div class="grid">{guides.map((a) => <ArticleCard article={a} />)}</div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>教育</h2><a class="more" href="/education/">更多 →</a></div>
+    <DirectoryTable entries={schools} />
+  </section>
+
+  <section id="directory">
+    <div class="sec-head"><h2>华人商家目录<small>按城市分类</small></h2><a class="more" href="/directory/">全部商家 →</a></div>
+    <DirectoryTable entries={shops} />
+  </section>
+
+  <section id="travel">
+    <div class="sec-head"><h2>新墨旅游打卡<small>Land of Enchantment · 魅力之州</small></h2><a class="more" href="/travel/">全部景点 →</a></div>
+    <div class="grid">{travel.map((a) => <ArticleCard article={a} />)}</div>
+  </section>
+
+  <section id="submit">
+    <div class="sec-head"><h2>关于 · 投稿</h2></div>
+    <div class="split">
+      <div class="cta">
+        <h3>提交活动或商家信息</h3>
+        <p>您知道的华人活动、新开的店，都欢迎告诉我们，核实后发布。</p>
+        <a class="btn" href={SITE.submitForm} target="_blank" rel="noopener">填写投稿表 →</a>
+      </div>
+      <div class="cta alt">
+        <h3>订阅每月中文简报</h3>
+        <p>每月一封邮件，汇总活动和新指南。</p>
+        <a class="btn" href={SITE.newsletter} target="_blank" rel="noopener">订阅 →</a>
+      </div>
+    </div>
+  </section>
+</Base>

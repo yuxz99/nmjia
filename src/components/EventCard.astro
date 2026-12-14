@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { month, day, cityKey } from '../lib/util';
+interface Props { event: CollectionEntry<'events'> }
+const { event } = Astro.props;
+const e = event.data;
+const href = `/events/${event.id}/`;
+---
+<article class="card event" data-city={cityKey(e.city)}>
+  {e.date && !e.dateTBD
+    ? <div class="date"><span class="m">{month(e.date)}</span><span class="d">{day(e.date)}</span></div>
+    : <div class="date tbd"><span class="m">日期</span><span class="d">待定</span></div>}
+  <div>
+    <span class="tag city">{e.city}</span>
+    {e.price === '免费' && <span class="tag free">免费</span>}
+    {e.status === '需再核实' && <span class="tag tba">待核实</span>}
+    <h3><a href={href}>{e.title}</a></h3>
+    <p>{e.venue}{e.price && e.price !== '免费' ? `，${e.price}` : ''}</p>
+    <a class="go" href={href}>详情 →</a>
+  </div>
+</article>

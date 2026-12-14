@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { cnDate } from '../../lib/util';
+const issues = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="本地新闻摘要" description="跟新墨西哥华人相关的本地新闻，每周中文摘要，附原文链接。">
+  <div class="page-head" slot="hero">
+    <div class="wrap"><h1>本地新闻摘要</h1><p>每周一期，中文摘要加原文链接，不转载全文。</p></div>
+  </div>
+  <section>
+    <div class="grid">
+      {issues.map((n) => (
+        <article class="card">
+          <span class="meta">{cnDate(n.data.date)} · {n.data.items.length} 条</span>
+          <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
+          <p>{n.data.items.map((i) => i.title).join('；')}</p>
+          <a class="go" href={`/news/${n.id}/`}>阅读本期 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

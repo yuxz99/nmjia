@@ -1,0 +1,32 @@
+# DigitalOcean App Platform 配置（纯静态网站，费用 $0 —— 走免费静态站额度）
+#
+# 仓库：https://github.com/yuxz99/nmjia
+#
+# 用法二选一：
+#   A. 在 DO 创建向导里手动填：Resource Type = Static Site，
+#      Build Command = npm ci && npm run build，Output Directory = dist
+#   B. App 建好后，Settings → App Spec → Edit，把这个文件整份粘贴进去保存
+
+name: nmjia
+region: sfo                      # 旧金山，离新墨西哥最近；不写的话 DO 默认给纽约
+
+static_sites:
+  - name: web
+    github:
+      repo: yuxz99/nmjia
+      branch: main
+      deploy_on_push: true       # push 到 main 自动重新部署
+    environment_slug: node-js
+    build_command: npm ci && npm run build
+    output_dir: dist
+    index_document: index.html
+    error_document: 404.html     # 对应 src/pages/404.astro 构建出的 dist/404.html
+    catchall_document: ""        # 留空：未知路径走 404，而不是全部回退到首页
+
+# 域名。nmjia.org 要先在 Networking → Domains 里添加，
+# 并把 Squarespace 的 nameserver 改成 ns1/ns2/ns3.digitalocean.com 之后才会生效。
+domains:
+  - domain: nmjia.org
+    type: PRIMARY
+  - domain: www.nmjia.org
+    type: ALIAS

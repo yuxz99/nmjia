@@ -13,7 +13,6 @@ const href = `/events/${event.id}/`;
   <div>
     <span class="tag city">{e.city}</span>
     {e.price === '免费' && <span class="tag free">免费</span>}
-    {e.status === '需再核实' && <span class="tag tba">待核实</span>}
     <h3><a href={href}>{e.title}</a></h3>
     <p>{e.venue}{e.price && e.price !== '免费' ? `，${e.price}` : ''}</p>
     <a class="go" href={href}>详情 →</a>

@@ -1,0 +1,45 @@
+---
+// 404 页面。构建后输出 dist/404.html，
+// DigitalOcean App Platform 的 error_document 默认就是 404.html，会自动用上。
+import Base from '../layouts/Base.astro';
+import { NAV } from '../lib/util';
+---
+
+<Base title="页面没找到" description="这个地址不存在，或者内容已经下架。">
+  <section class="nf">
+    <p class="nf-code">404</p>
+    <h1>这个页面不在了</h1>
+    <p class="nf-lead">
+      地址可能打错了，也可能这条内容已经下架 —— 过期的活动会在日期过后自动从站内移除。
+      从下面的栏目重新找找看：
+    </p>
+    <div class="chips nf-chips">
+      <a class="chip" href="/">返回首页</a>
+      {NAV.map((n) => <a class="chip" href={n.href}>{n.label}</a>)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: 72px 0 96px; text-align: center; }
+  .nf-code {
+    font-family: var(--serif);
+    font-size: 76px;
+    line-height: 1;
+    margin: 0;
+    color: var(--clay);
+    letter-spacing: 6px;
+  }
+  .nf h1 {
+    font-family: var(--serif);
+    font-size: 28px;
+    margin: 14px 0 10px;
+    color: var(--chile);
+  }
+  .nf-lead {
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto 28px;
+  }
+  .nf-chips { justify-content: center; }
+</style>

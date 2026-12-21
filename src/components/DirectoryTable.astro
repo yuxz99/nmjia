@@ -19,7 +19,6 @@ const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address
         <tr>
           <td>
             <a href={d.website ?? mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.name}</a>
-            {d.status === '需再核实' && <><br /><span class="tag tba">待核实</span></>}
           </td>
           <td>{d.category}</td>
           <td>{d.city}</td>

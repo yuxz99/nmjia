@@ -1,0 +1,17 @@
+# 每个 Pull Request 自动构建一次：内容缺字段、链接格式错误时会显示红叉，不要合并
+name: 构建检查
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build

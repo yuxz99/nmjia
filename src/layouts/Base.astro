@@ -19,6 +19,8 @@ const ogImage = new URL(image, Astro.site);
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  {/* 首页通栏底图是最大的首屏元素，提前取 */}
+  {path === '/' && <link rel="preload" as="image" href="/img/nm-sunset-windmill.jpg" fetchpriority="high" />}
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#8f2d1e">

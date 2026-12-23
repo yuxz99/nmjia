@@ -34,13 +34,25 @@
   .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px;color:var(--ink)}
 
   /* 首屏 */
-  .hero{background:
+  .hero{position:relative;overflow:hidden;background:
       linear-gradient(180deg,rgba(246,239,228,0) 60%,var(--sand) 100%),
       repeating-linear-gradient(90deg,var(--adobe) 0 2px,transparent 2px 48px),
       var(--adobe);
     padding:64px 0 56px;border-bottom:6px solid var(--clay)}
+  /* 右半幅通栏铺实拍日落，左边缘用遮罩化进土坯底纹，不留硬缝 */
+  .hero::after{content:"";position:absolute;top:0;right:0;bottom:0;left:calc(50% + 100px);
+    background:url("/img/nm-sunset-windmill.jpg") center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+  .hero .wrap{position:relative;z-index:1}
   .hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);line-height:1.3;margin:0 0 12px;color:var(--chile)}
-  .hero p{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 24px}
+  .hero p{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 24px}
+  /* 窄屏放不下左右分栏，照片改成整幅横在文字下方 */
+  @media (max-width:1000px){
+    .hero{padding-bottom:0}
+    .hero::after{position:static;display:block;height:200px;margin-top:30px;
+      -webkit-mask-image:none;mask-image:none}
+  }
   .chips{display:flex;flex-wrap:wrap;gap:10px}
   .chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
   .chip:hover{border-color:var(--clay);text-decoration:none}

@@ -81,6 +81,7 @@
   .date{flex:0 0 64px;text-align:center;border-radius:10px;background:var(--chile);color:#fff;padding:8px 0;font-family:var(--serif)}
   .date .m{font-size:13px;display:block}
   .date .d{font-size:26px;line-height:1.1;display:block}
+  .date .y{font-size:11px;line-height:1;display:block;opacity:.8;letter-spacing:.5px;margin-top:2px}
   .date.tbd{background:var(--adobe);color:var(--chile)}
   .date.tbd .d{font-size:18px;padding:4px 0}
 

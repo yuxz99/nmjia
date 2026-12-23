@@ -5,10 +5,15 @@ interface Props { event: CollectionEntry<'events'> }
 const { event } = Astro.props;
 const e = event.data;
 const href = `/events/${event.id}/`;
+// 卡片徽章只有月和日，跨年活动看不出是哪一年，非本年就把年份标出来
+const year =
+  e.date && !e.dateTBD && e.date.getUTCFullYear() !== new Date().getUTCFullYear()
+    ? String(e.date.getUTCFullYear())
+    : null;
 ---
 <article class="card event" data-city={cityKey(e.city)}>
   {e.date && !e.dateTBD
-    ? <div class="date"><span class="m">{month(e.date)}</span><span class="d">{day(e.date)}</span></div>
+    ? <div class="date"><span class="m">{month(e.date)}</span><span class="d">{day(e.date)}</span>{year && <span class="y">{year}</span>}</div>
     : <div class="date tbd"><span class="m">日期</span><span class="d">待定</span></div>}
   <div>
     <span class="tag city">{e.city}</span>

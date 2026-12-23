@@ -166,6 +166,8 @@
   .prose h2{font-family:var(--serif);font-size:22px;margin:24px 0 8px;color:var(--ink)}
   .prose h2:first-child{margin-top:0}
   .prose h3{font-family:var(--serif);color:var(--ink);margin:18px 0 6px;font-size:17px}
+  .embed{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0 4px;background:var(--white)}
+  .embed iframe{display:block;width:100%;border:0}
   .prose li{margin:4px 0}
   .hero-img{margin:0 0 22px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--adobe)}
   .hero-img img{display:block;width:100%;height:auto}

@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/util';
 ---
 <Base title="隐私政策">
   <div class="page-head" slot="hero">
-    <div class="wrap"><h1>隐私政策</h1><p>草稿，上线前请按实际使用的服务修改。</p></div>
+    <div class="wrap"><h1>隐私政策</h1><p>最后更新：2026 年 12 月 23 日。</p></div>
   </div>
   <article class="prose">
     <h2>我们收集什么</h2>
-    <p>本站本身不要求注册，也不收集个人信息。投稿表和邮件订阅由第三方服务（如 Tally、Buttondown）处理，您提交的信息只用于核实投稿和发送简报。</p>
+    <p>本站不要求注册，本身不收集个人信息，也不做访客追踪。</p>
+    <p>「关于 · 投稿」页面上的投稿表由第三方服务 <a href="https://tally.so" target="_blank" rel="noopener">Tally</a> 提供并嵌入。打开该页面时，浏览器会向 Tally 发出请求；您填写并提交的内容由 Tally 保存，我们只用它来核实和发布投稿。其他页面不加载这个表单。</p>
+    <p>您也可以不用表单，直接发邮件给我们，那样信息只经过邮件服务商。</p>
     <h2>商家和个人信息</h2>
-    <p>商家信息经核实后才会发布。如需修改或删除与您有关的信息，请通过投稿表联系我们。</p>
+    <p>商家信息经核实后才会发布。如需修改或删除与您有关的信息，请写信到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>。</p>
     <h2>外部链接</h2>
     <p>本站链接到政府、机构和商家网站，这些网站有各自的隐私政策。</p>
   </article>

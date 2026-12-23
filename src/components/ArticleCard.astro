@@ -1,14 +1,25 @@
 ---
 // 生活指南、旅游打卡、教育文章共用的卡片
 import type { CollectionEntry } from 'astro:content';
+import { existsSync } from 'node:fs';
 interface Props { article: CollectionEntry<'articles'> }
 const { article } = Astro.props;
 const a = article.data;
 const href = `/${a.section}/${article.id}/`;
+
+// 卡片用 public/img/thumb/ 下的 700×300 小图，不直接用正文大图：
+// 正文首图单张最大 380 KB，几张卡片加起来就是一兆多。
+// 没有对应缩略图的文章回退到原来的渐变色块，不会出现裂图。
+const firstImg = a.images?.[0]?.src;
+const file = firstImg?.split('/').pop();
+const thumb = file && existsSync(`public/img/thumb/${file}`) ? `/img/thumb/${file}` : null;
 ---
 {a.section === 'travel' ? (
   <article class="card spot">
-    <div class={`pic ${a.hero ?? 'p-plaza'}`}>{a.label}</div>
+    <div class={`pic ${a.hero ?? 'p-plaza'}${thumb ? ' shot' : ''}`}>
+      {thumb && <img src={thumb} alt="" loading="lazy" decoding="async" width="700" height="300" />}
+      <span class="label">{a.label}</span>
+    </div>
     <div class="body">
       {(a.place || (a.city && a.city !== '其他')) && <span class="tag city">{a.place ?? a.city}</span>}
       <h3><a href={href}>{a.title}</a></h3>

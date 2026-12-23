@@ -2,21 +2,90 @@
 // 单页模板
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/util';
+
+// 预填好格式的邮件，投稿人照着填就行，省得来回问
+const mail = (subject: string, lines: string[]) =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+const eventMail = mail('投稿：活动', [
+  '活动名称：',
+  '日期：',
+  '时间：',
+  '地点名称：',
+  '详细地址（街道、城市）：',
+  '主办方：',
+  '票价（免费请写「免费」）：',
+  '官方链接（主办方网页、活动页或报名页）：',
+  '补充说明：',
+  '',
+  '以下选填：',
+  '您的称呼：',
+  '方便核实时联系您的方式：',
+]);
+
+const bizMail = mail('投稿：商家', [
+  '名称（中英文都写更好）：',
+  '类型（超市 / 餐馆 / 诊所 / 中文学校 / 社团 / 其他）：',
+  '城市：',
+  '详细地址：',
+  '电话：',
+  '网站或社交媒体：',
+  '营业时间：',
+  '补充说明：',
+  '',
+  '以下选填：',
+  '您的称呼：',
+  '方便核实时联系您的方式：',
+]);
+
+const fixMail = mail('纠错', [
+  '出问题的页面网址：',
+  '哪里不对：',
+  '正确的信息是：',
+  '来源链接（如果有）：',
+]);
 ---
-<Base title="关于 · 投稿" description="关于新墨之家，以及如何提交活动和商家信息。">
+<Base title="关于 · 投稿" description="关于新墨之家，以及如何提交活动、商家信息和纠错。">
   <div class="page-head" slot="hero">
     <div class="wrap"><h1>关于 · 投稿</h1><p>新墨之家 {SITE.domain}：新墨西哥州华人中文信息平台。</p></div>
   </div>
   <article class="prose">
     <h2>我们做什么</h2>
     <p>整理新墨西哥本地的活动、办事指南、新闻和华人商家信息，用中文写清楚，每条都附上官方或原始链接。内容由 AI 协助整理，经人工核实后发布。</p>
-    <h2>提交活动或商家</h2>
-    <p>您知道的华人活动、新开的店、学校或社团，都欢迎告诉我们。请附上主办方或商家的网页链接，方便核实。</p>
-    <p><a class="go" href={SITE.submitForm} target="_blank" rel="noopener">填写投稿表 →</a></p>
+
+    <h2 id="submit">提交活动或商家</h2>
+    <p>您知道的华人活动、新开的店、学校或社团，都欢迎告诉我们。<strong>请尽量附上主办方或商家的网页链接</strong>——我们每条都要核实，有链接会快很多；查不到出处的，我们一般不会发。</p>
+    <p>点下面的按钮会打开您的邮件程序，里面已经把要填的项目列好了，照着填完发出来就行。也可以直接写信到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>，内容齐全就可以。</p>
+    <p>
+      <a class="go" href={eventMail}>投一个活动 →</a>
+      <a class="go" href={bizMail} style="margin-left:18px">投一个商家 →</a>
+    </p>
+
+    <h3>活动请包含</h3>
+    <ul>
+      <li>活动名称、日期和时间</li>
+      <li>地点名称和详细地址（街道加城市）</li>
+      <li>主办方</li>
+      <li>票价，免费的请写明「免费」</li>
+      <li>官方链接：主办方网页、活动页或报名页</li>
+    </ul>
+
+    <h3>商家请包含</h3>
+    <ul>
+      <li>名称，中英文都写更好</li>
+      <li>类型：超市、餐馆、诊所、中文学校、社团等</li>
+      <li>城市和详细地址</li>
+      <li>电话、网站或社交媒体</li>
+      <li>营业时间</li>
+    </ul>
+
+    <h2>发现错误？</h2>
+    <p>信息有误或已过时，告诉我们，我们会尽快更正。如果知道正确信息的出处，一并附上最好。</p>
+    <p><a class="go" href={fixMail}>报告一处错误 →</a></p>
+
     <h2>订阅简报</h2>
     <p>每月一封中文邮件，汇总活动和新指南。<a href={SITE.newsletter} target="_blank" rel="noopener">订阅 →</a></p>
-    <h2>发现错误？</h2>
-    <p>信息有误或已过时，请通过投稿表或邮件告诉我们，我们会尽快更正。</p>
+
     <h2>联系我们</h2>
     <p>投稿、纠错、合作，或者只是想说句话，都可以写信到
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>。我们会尽量回复。</p>

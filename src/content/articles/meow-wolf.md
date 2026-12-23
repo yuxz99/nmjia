@@ -6,6 +6,16 @@ summary: "沉浸式互动艺术馆，穿过冰箱门进入奇幻空间，大人�
 city: "Santa Fe"
 tip: "打卡点：霓虹灯光隧道 · 建议提前网上购票"
 hero: "p-meow"
+images:
+  - src: "/img/meow-wolf-forest.jpg"
+    alt: "黑光灯下的荧光彩色树林装置"
+    caption: "黑光灯下的荧光树林，馆里最上镜的场景之一"
+  - src: "/img/meow-wolf-sign.jpg"
+    alt: "House of Eternal Return 的浮雕招牌"
+    caption: "入口处的「House of Eternal Return」浮雕招牌"
+  - src: "/img/meow-wolf-house.jpg"
+    alt: "展区中央的维多利亚式房子，窗户透出暖光"
+    caption: "展区中央那栋维多利亚式房子 —— 从它的冰箱和衣柜能穿进别的空间"
 order: 5
 links: [{"label": "Meow Wolf Santa Fe 官网", "url": "https://meowwolf.com/visit/santa-fe"}]
 verified: 2026-12-14

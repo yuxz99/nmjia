@@ -41,8 +41,10 @@ const articles = defineCollection({
     place: z.string().optional(), // 显示在卡片上的地点，例如 "Alamogordo 附近"；填了就代替 city
     tip: z.string().optional(), // 打卡点或提醒，显示在卡片上
     hero: z.string().optional(), // 旅游卡片的配色，例如 "p-balloon"
-    image: z.string().optional(), // 详情页顶部配图路径，例如 "/img/santa-fe.svg"
-    imageAlt: z.string().optional(), // 配图的文字说明，读屏软件和图片加载失败时显示
+    // 配图：第一张作为正文顶部大图，其余排在正文下方的图组里
+    images: z
+      .array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }))
+      .optional(),
     order: z.number().default(100),
     links: z.array(link).min(1), // 官方链接，至少一个
     verified: z.coerce.date(),

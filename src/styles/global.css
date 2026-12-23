@@ -156,6 +156,10 @@
   .prose li{margin:4px 0}
   .hero-img{margin:0 0 22px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--adobe)}
   .hero-img img{display:block;width:100%;height:auto}
+  .hero-img figcaption,.shots figcaption{font-size:13px;color:var(--muted);padding:8px 12px;background:var(--white);border-top:1px solid var(--line)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0 4px}
+  .shots figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--adobe)}
+  .shots img{display:block;width:100%;height:auto}
   .facts{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin:28px 0 0}
   .facts dt{color:var(--muted)}
   .facts dd{margin:0}

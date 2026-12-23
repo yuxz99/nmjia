@@ -9,6 +9,9 @@ const { article } = Astro.props;
 const a = article.data;
 const { Content } = await render(article);
 const sectionName = { guides: '生活指南', travel: '旅游打卡', education: '教育' }[a.section];
+const shots = a.images ?? [];
+const hero = shots[0];
+const rest = shots.slice(1);
 ---
 <Base title={a.title} description={a.summary}>
   <div class="page-head" slot="hero">
@@ -19,12 +22,23 @@ const sectionName = { guides: '生活指南', travel: '旅游打卡', education:
     </div>
   </div>
   <article class="prose">
-    {a.image && (
+    {hero && (
       <figure class="hero-img">
-        <img src={a.image} alt={a.imageAlt ?? a.title} width="1200" height="480" decoding="async" />
+        <img src={hero.src} alt={hero.alt} decoding="async" />
+        {hero.caption && <figcaption>{hero.caption}</figcaption>}
       </figure>
     )}
     <Content />
+    {rest.length > 0 && (
+      <div class="shots">
+        {rest.map((p) => (
+          <figure>
+            <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+            {p.caption && <figcaption>{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
     <h2>官方链接</h2>
     <ul class="links">
       {a.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} →</a></li>)}

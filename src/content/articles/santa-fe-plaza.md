@@ -6,8 +6,25 @@ summary: "美国最古老的州府之一，土坯建筑、印第安手工艺市�
 city: "Santa Fe"
 tip: "打卡点：总督府门廊下的手工艺摊、周五傍晚的 Canyon Road Art Walk、平安夜的纸灯笼"
 hero: "p-plaza"
-image: "/img/santa-fe.svg"
-imageAlt: "Santa Fe 老城插画：土坯建筑、双塔教堂、远处的血基督山脉和墙头的纸灯笼"
+images:
+  - src: "/img/sf-cathedral.jpg"
+    alt: "从街道望向圣方济各主教座堂的石砌立面"
+    caption: "从 San Francisco Street 望圣方济各主教座堂，两侧是老城的土坯店铺"
+  - src: "/img/sf-cathedral-statue.jpg"
+    alt: "主教座堂前的圣方济各铜像"
+    caption: "堂前的圣方济各铜像。立面是 19 世纪的罗马式石砌，在满城土坯里很扎眼"
+  - src: "/img/sf-canyon-road.jpg"
+    alt: "Canyon Road 画廊院子里的铜雕和水景"
+    caption: "Canyon Road 的画廊院子，雕塑直接摆在街边，不进店也看得到"
+  - src: "/img/sf-loretto-inn.jpg"
+    alt: "Inn and Spa at Loretto 的土坯大门"
+    caption: "Inn and Spa at Loretto 的土坯大门，就在小教堂旁边 —— 这是酒店，不是 Loretto Chapel 本身"
+  - src: "/img/sf-loretto-staircase.jpg"
+    alt: "Loretto Chapel 螺旋楼梯的木制模型"
+    caption: "螺旋楼梯的木制模型（展品，不是楼梯本身），能看清它转两个整圈、没有中心支撑柱"
+  - src: "/img/sf-railyard.jpg"
+    alt: "写着 SANTA FE 的火车站站房"
+    caption: "Santa Fe 火车站，旁边就是 Railyard 区和新墨西哥艺术博物馆 Vladem Contemporary"
 order: 4
 links:
   - { label: "Canyon Road 商家协会官网", url: "https://www.visitcanyonroad.com/" }

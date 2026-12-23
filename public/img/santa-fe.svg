@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img"
+     aria-label="Santa Fe 老城插画：土坯建筑、双塔教堂、远处的血基督山脉和墙头的纸灯笼">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6efe4"/>
+      <stop offset="1" stop-color="#e9dcc6"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3bd99"/>
+      <stop offset="1" stop-color="#c7ae87"/>
+    </linearGradient>
+    <filter id="glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="farolito">
+      <rect x="-5" y="-7" width="10" height="13" rx="1.5" fill="#f2b263"/>
+      <rect x="-3.2" y="-4.8" width="6.4" height="8.6" rx="1" fill="#ffd9a0"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#sky)"/>
+  <circle cx="980" cy="92" r="46" fill="#f0c48a" opacity=".5"/>
+
+  <!-- 血基督山脉 -->
+  <path d="M0 252 L120 202 L212 234 L322 178 L432 228 L542 192 L662 242 L782 198 L902 238 L1022 206 L1132 240 L1200 216 L1200 340 L0 340Z" fill="#bcd4d1"/>
+  <path d="M0 288 L142 246 L262 278 L382 238 L522 276 L642 248 L762 284 L882 252 L1002 282 L1122 254 L1200 276 L1200 360 L0 360Z" fill="#96bcb8"/>
+
+  <rect y="330" width="1200" height="150" fill="#ddc9a8"/>
+
+  <!-- 左：Canyon Road 画廊一条街 -->
+  <g>
+    <rect x="40"  y="234" width="132" height="120" fill="#e9dcc6"/>
+    <rect x="40"  y="228" width="132" height="12"  rx="3" fill="#d9c7a9"/>
+    <rect x="172" y="260" width="112" height="94"  fill="#e2d2b7"/>
+    <rect x="172" y="254" width="112" height="12"  rx="3" fill="#cbb48f"/>
+    <rect x="284" y="242" width="150" height="112" fill="#e9dcc6"/>
+    <rect x="284" y="236" width="150" height="12"  rx="3" fill="#d9c7a9"/>
+    <!-- 门窗 -->
+    <rect x="70"  y="292" width="26" height="62" rx="2" fill="#8f2d1e"/>
+    <rect x="116" y="286" width="34" height="30" rx="2" fill="#d7ece9"/>
+    <rect x="200" y="300" width="24" height="54" rx="2" fill="#1f7a78"/>
+    <rect x="240" y="292" width="30" height="26" rx="2" fill="#d7ece9"/>
+    <rect x="318" y="296" width="28" height="58" rx="2" fill="#b5532f"/>
+    <rect x="364" y="288" width="40" height="30" rx="2" fill="#d7ece9"/>
+    <!-- 屋顶出挑的 viga 梁头 -->
+    <g fill="#8a6f4e">
+      <rect x="52" y="240" width="13" height="7" rx="2"/><rect x="82" y="240" width="13" height="7" rx="2"/>
+      <rect x="112" y="240" width="13" height="7" rx="2"/><rect x="142" y="240" width="13" height="7" rx="2"/>
+      <rect x="296" y="248" width="13" height="7" rx="2"/><rect x="330" y="248" width="13" height="7" rx="2"/>
+      <rect x="364" y="248" width="13" height="7" rx="2"/><rect x="398" y="248" width="13" height="7" rx="2"/>
+    </g>
+  </g>
+
+  <!-- 中：双塔教堂 -->
+  <g>
+    <rect x="502" y="196" width="172" height="158" fill="#e9dcc6"/>
+    <rect x="470" y="150" width="54"  height="204" fill="#e2d2b7"/>
+    <rect x="652" y="150" width="54"  height="204" fill="#e2d2b7"/>
+    <rect x="466" y="144" width="62"  height="12" rx="3" fill="#cbb48f"/>
+    <rect x="648" y="144" width="62"  height="12" rx="3" fill="#cbb48f"/>
+    <rect x="498" y="190" width="180" height="12" rx="3" fill="#d9c7a9"/>
+    <!-- 钟楼开口 -->
+    <path d="M484 178a13 13 0 0 1 26 0v26h-26z" fill="#8f2d1e"/>
+    <path d="M666 178a13 13 0 0 1 26 0v26h-26z" fill="#8f2d1e"/>
+    <!-- 十字架 -->
+    <g fill="#8a6f4e">
+      <rect x="494" y="116" width="6" height="30" rx="2"/><rect x="485" y="125" width="24" height="6" rx="2"/>
+      <rect x="676" y="116" width="6" height="30" rx="2"/><rect x="667" y="125" width="24" height="6" rx="2"/>
+    </g>
+    <!-- 玫瑰窗 -->
+    <circle cx="588" cy="244" r="25" fill="#d7ece9"/>
+    <circle cx="588" cy="244" r="25" fill="none" stroke="#b5532f" stroke-width="4"/>
+    <g stroke="#b5532f" stroke-width="2.5">
+      <path d="M588 219v50M563 244h50M570 226l36 36M606 226l-36 36"/>
+    </g>
+    <!-- 大门 -->
+    <path d="M562 354v-38a26 26 0 0 1 52 0v38z" fill="#8f2d1e"/>
+    <path d="M588 354v-60" stroke="#6d2316" stroke-width="2.5"/>
+  </g>
+
+  <!-- 右：土坯民居与白杨 -->
+  <g>
+    <rect x="742" y="252" width="140" height="102" fill="#e2d2b7"/>
+    <rect x="742" y="246" width="140" height="12" rx="3" fill="#cbb48f"/>
+    <rect x="882" y="230" width="122" height="124" fill="#e9dcc6"/>
+    <rect x="882" y="224" width="122" height="12" rx="3" fill="#d9c7a9"/>
+    <rect x="1004" y="264" width="138" height="90" fill="#e2d2b7"/>
+    <rect x="1004" y="258" width="138" height="12" rx="3" fill="#cbb48f"/>
+    <rect x="772" y="300" width="26" height="54" rx="2" fill="#1f7a78"/>
+    <rect x="818" y="292" width="36" height="28" rx="2" fill="#d7ece9"/>
+    <rect x="912" y="288" width="30" height="66" rx="2" fill="#b5532f"/>
+    <rect x="956" y="282" width="32" height="28" rx="2" fill="#d7ece9"/>
+    <rect x="1038" y="302" width="26" height="52" rx="2" fill="#8f2d1e"/>
+    <rect x="1084" y="294" width="34" height="26" rx="2" fill="#d7ece9"/>
+    <g fill="#8a6f4e">
+      <rect x="754" y="258" width="13" height="7" rx="2"/><rect x="788" y="258" width="13" height="7" rx="2"/>
+      <rect x="822" y="258" width="13" height="7" rx="2"/><rect x="856" y="258" width="13" height="7" rx="2"/>
+    </g>
+    <rect x="1128" y="286" width="9" height="68" rx="3" fill="#8a6f4e"/>
+    <circle cx="1132" cy="264" r="34" fill="#1f7a78" opacity=".72"/>
+    <circle cx="1108" cy="286" r="22" fill="#1f7a78" opacity=".58"/>
+  </g>
+
+  <!-- 前景矮墙与路 -->
+  <path d="M0 410h1200v70H0z" fill="url(#road)"/>
+  <rect y="392" width="1200" height="22" fill="#d9c7a9"/>
+  <rect y="392" width="1200" height="5" fill="#cbb48f"/>
+
+  <!-- 纸灯笼 farolitos -->
+  <g filter="url(#glow)">
+    <use href="#farolito" x="60"  y="222"/><use href="#farolito" x="112" y="222"/>
+    <use href="#farolito" x="164" y="222"/><use href="#farolito" x="306" y="230"/>
+    <use href="#farolito" x="358" y="230"/><use href="#farolito" x="410" y="230"/>
+    <use href="#farolito" x="40"  y="386"/><use href="#farolito" x="130" y="386"/>
+    <use href="#farolito" x="220" y="386"/><use href="#farolito" x="310" y="386"/>
+    <use href="#farolito" x="400" y="386"/><use href="#farolito" x="490" y="386"/>
+    <use href="#farolito" x="580" y="386"/><use href="#farolito" x="670" y="386"/>
+    <use href="#farolito" x="760" y="386"/><use href="#farolito" x="850" y="386"/>
+    <use href="#farolito" x="940" y="386"/><use href="#farolito" x="1030" y="386"/>
+    <use href="#farolito" x="1120" y="386"/>
+    <use href="#farolito" x="766" y="240"/><use href="#farolito" x="828" y="240"/>
+    <use href="#farolito" x="906" y="218"/><use href="#farolito" x="968" y="218"/>
+  </g>
+</svg>

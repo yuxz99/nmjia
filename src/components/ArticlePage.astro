@@ -19,6 +19,11 @@ const sectionName = { guides: '生活指南', travel: '旅游打卡', education:
     </div>
   </div>
   <article class="prose">
+    {a.image && (
+      <figure class="hero-img">
+        <img src={a.image} alt={a.imageAlt ?? a.title} width="1200" height="480" decoding="async" />
+      </figure>
+    )}
     <Content />
     <h2>官方链接</h2>
     <ul class="links">

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import DirectoryTable from '../components/DirectoryTable.astro';
-import { SITE, isUpcoming } from '../lib/util';
+import { isUpcoming } from '../lib/util';
 
 const events = (await getCollection('events', ({ data }) => isUpcoming(data)))
   .sort((a, b) => (a.data.date?.valueOf() ?? Infinity) - (b.data.date?.valueOf() ?? Infinity))
@@ -75,17 +75,10 @@ const shops = dir.filter((d) => ['超市', '餐馆'].includes(d.data.category)).
 
   <section id="submit">
     <div class="sec-head"><h2>关于 · 投稿</h2></div>
-    <div class="split">
-      <div class="cta">
-        <h3>提交活动或商家信息</h3>
-        <p>您知道的华人活动、新开的店，都欢迎告诉我们，核实后发布。</p>
-        <a class="btn" href="/about/#submit">我要投稿 →</a>
-      </div>
-      <div class="cta alt">
-        <h3>订阅每月中文简报</h3>
-        <p>每月一封邮件，汇总活动和新指南。</p>
-        <a class="btn" href={SITE.newsletter} target="_blank" rel="noopener">订阅 →</a>
-      </div>
+    <div class="cta">
+      <h3>提交活动或商家信息</h3>
+      <p>您知道的华人活动、新开的店、学校或社团，都欢迎告诉我们，核实后发布。</p>
+      <a class="btn" href="/about/#submit">我要投稿 →</a>
     </div>
   </section>
 </Base>

@@ -3,8 +3,6 @@ export const SITE = {
   domain: 'nmjia.org',
   email: 'nmjia99@gmail.com',
   description: '新墨西哥州华人中文信息平台：本地活动、新闻摘要、生活指南、教育、商家目录、旅游打卡。',
-  // 换成 Buttondown 的订阅地址
-  newsletter: 'https://buttondown.com',
 };
 
 export const NAV = [

@@ -1,6 +1,7 @@
 export const SITE = {
   name: '新墨之家',
   domain: 'nmjia.org',
+  email: 'nmjia99@gmail.com',
   description: '新墨西哥州华人中文信息平台：本地活动、新闻摘要、生活指南、教育、商家目录、旅游打卡。',
   // 换成 Tally 或 Formspree 的表单地址
   submitForm: 'https://tally.so',

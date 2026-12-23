@@ -30,7 +30,7 @@ const rest = shots.slice(1);
     )}
     <Content />
     {rest.length > 0 && (
-      <div class="shots">
+      <div class="shots" style={`columns:${Math.min(rest.length, 3)} 240px`}>
         {rest.map((p) => (
           <figure>
             <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />

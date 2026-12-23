@@ -1,19 +1,24 @@
 ---
 title: "国际民俗艺术博物馆春节庆典"
-dateTBD: true
+date: 2027-02-21
+time: "上午 11:00–下午 4:00"
 city: "Santa Fe"
 venue: "Museum of International Folk Art"
 address: "706 Camino Lejo"
-link: "https://www.museumfoundation.org/events/lunar-new-year-celebration/"
-source: "新墨西哥博物馆基金会"
-verified: 2026-12-14
-status: "需再核实"
+price: "免费"
+link: "https://www.moifa.dca.nm.gov/events/event?eventId=278"
+source: "新墨西哥州文化事务部 · 国际民俗艺术博物馆"
+verified: 2026-12-23
+status: "已核实"
 ---
 
-Santa Fe 的国际民俗艺术博物馆每年办亚洲新年庆祝活动。2026 年的活动在 2 月 15 日上午 11 点到下午 4 点，新墨西哥居民当天免门票，节目包括：
+Santa Fe 的国际民俗艺术博物馆（MOIFA）2027 年春节庆典，迎丁未火羊年。
 
-- Albuquerque Chinese Folk Dance Ensemble 民族舞
-- Quang Minh Temple 舞狮游行
-- Santa Fe Wadaiko 太鼓表演（有手语翻译）
+今年**全场免费，不限居民身份**（往年只有新墨西哥居民当天免门票）。节目包括：
 
-第三方网站 AllEvents 列出 2027 年的日期是 2 月 21 日（周日）上午 11 点，还要等博物馆官网确认。
+- 舞狮
+- 中国民族舞
+- 太鼓演出
+- 面向各年龄段的动手体验活动
+
+博物馆在 Santa Fe 东南的 Museum Hill 博物馆区，706 Camino Lejo，同一片区域还有另外三家博物馆，可以安排一整天。

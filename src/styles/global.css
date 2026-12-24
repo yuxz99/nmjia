@@ -106,8 +106,12 @@
   .spot .pic{position:relative;height:150px;display:flex;align-items:flex-end;padding:12px 16px;color:#fff;font-family:var(--serif);font-size:22px;letter-spacing:1px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
   .spot .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* 实拍图上压一层底部暗角，地名压在照片上也读得清 */
-  .spot .pic.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 48%,rgba(0,0,0,0) 72%)}
+  .spot .pic.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 55%)}
   .spot .pic .label{position:relative;z-index:1}
+  /* 照片深浅不一（白沙很亮、洞窟很暗），地名一律压在半透明底牌上，
+     这样不必逐张调暗角，以后换图也不会糊 */
+  .spot .pic.shot .label{font-size:19px;letter-spacing:.5px;padding:3px 11px;border-radius:8px;
+    background:rgba(28,22,18,.7);text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .spot .body{padding:14px 18px 18px}
   .spot .body p{margin-top:4px}
   .spot .when{margin-top:10px;font-size:13px;color:var(--clay)}

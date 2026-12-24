@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="驾照 · MVD">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#a8391f"/><stop offset="1" stop-color="#742216"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，四张共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#5e1a10" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#5e1a10" opacity=".75"/>
+  <g transform="translate(362 74)" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="196" height="126" rx="14" fill="#fffdf9" fill-opacity=".14"/>
+    <circle cx="52" cy="48" r="20"/>
+    <path d="M24 98c0-17 13-28 28-28s28 11 28 28"/>
+    <path d="M104 40h66M104 66h66M104 92h40"/>
+  </g>
+</svg>

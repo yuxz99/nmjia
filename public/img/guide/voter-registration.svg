@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="选举">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#5a7180"/><stop offset="1" stop-color="#36474f"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，四张共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#283640" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#283640" opacity=".75"/>
+  <g transform="translate(370 58)" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56 14h74v62H56Z" fill="#fffdf9" fill-opacity=".2"/>
+    <path d="M73 44l13 14 26-28"/>
+    <path d="M12 100h166v98H12Z" fill="#fffdf9" fill-opacity=".14"/>
+    <rect x="60" y="118" width="70" height="10" rx="5" stroke="none" fill="#fffdf9" fill-opacity=".6"/>
+  </g>
+</svg>

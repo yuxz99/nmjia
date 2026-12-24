@@ -6,35 +6,32 @@ interface Props { article: CollectionEntry<'articles'> }
 const { article } = Astro.props;
 const a = article.data;
 const href = `/${a.section}/${article.id}/`;
+const isTravel = a.section === 'travel';
 
-// 卡片用 public/img/thumb/ 下的 700×300 小图，不直接用正文大图：
-// 正文首图单张最大 380 KB，几张卡片加起来就是一兆多。
-// 没有对应缩略图的文章回退到原来的渐变色块，不会出现裂图。
-const firstImg = a.images?.[0]?.src;
-const file = firstImg?.split('/').pop();
-const thumb = file && existsSync(`public/img/thumb/${file}`) ? `/img/thumb/${file}` : null;
+// 卡片顶图三级回退：
+// 1. public/img/thumb/ 下的实拍缩略图（700×300，由正文首图生成）。
+//    不直接用正文大图：单张最大 380 KB，几张卡片就是一兆多。
+// 2. public/img/guide/<id>.svg —— 办事类文章没有实拍，用品牌配色的原创插画。
+// 3. 都没有就回退到原来的渐变色块，不会出现裂图。
+// 以后哪篇补了实拍，照片自动顶掉插画。
+const file = a.images?.[0]?.src?.split('/').pop();
+const photo = file && existsSync(`public/img/thumb/${file}`) ? `/img/thumb/${file}` : null;
+const drawn = existsSync(`public/img/guide/${article.id}.svg`) ? `/img/guide/${article.id}.svg` : null;
+const pic = photo ?? drawn;
 ---
-{a.section === 'travel' ? (
-  <article class="card spot">
-    <div class={`pic ${a.hero ?? 'p-plaza'}${thumb ? ' shot' : ''}`}>
-      {thumb && <img src={thumb} alt="" loading="lazy" decoding="async" width="700" height="300" />}
-      <span class="label">{a.label}</span>
-    </div>
-    <div class="body">
-      {(a.place || (a.city && a.city !== '其他')) && <span class="tag city">{a.place ?? a.city}</span>}
-      <h3><a href={href}>{a.title}</a></h3>
-      <p>{a.summary}</p>
-      {a.tip && <div class="when">{a.tip}</div>}
-      <a class="go" href={href}>看攻略 →</a>
-      <a class="go" href={a.links[0].url} target="_blank" rel="noopener" style="margin-left:14px">官网 →</a>
-    </div>
-  </article>
-) : (
-  <article class="card guide">
-    <div class="icon">{a.label}</div>
+<article class="card spot">
+  <div class={`pic ${a.hero ?? 'p-plaza'}${pic ? ' shot' : ''}`}>
+    {pic && <img src={pic} alt="" loading="lazy" decoding="async" width="700" height="300" />}
+    <span class="label">{a.label}</span>
+  </div>
+  <div class="body">
     {(a.place || (a.city && a.city !== '其他')) && <span class="tag city">{a.place ?? a.city}</span>}
     <h3><a href={href}>{a.title}</a></h3>
     <p>{a.summary}</p>
-    <a class="go" href={href}>阅读 →</a>
-  </article>
-)}
+    {a.tip && <div class="when">{a.tip}</div>}
+    <a class="go" href={href}>{isTravel ? '看攻略 →' : '阅读 →'}</a>
+    {isTravel && (
+      <a class="go" href={a.links[0].url} target="_blank" rel="noopener" style="margin-left:14px">官网 →</a>
+    )}
+  </div>
+</article>

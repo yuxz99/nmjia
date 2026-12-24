@@ -4,7 +4,7 @@ section: "guides"
 label: "医保"
 summary: "BeWell 是新墨西哥州官方的医保市场，个人和家庭可以在这里比较方案、申请补助。"
 city: "全州"
-order: 4
+order: 3
 links: [{"label": "BeWell New Mexico 官网", "url": "https://bewellnm.com"}]
 verified: 2026-12-14
 ---

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="水冷空调">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#4a86a8"/><stop offset="1" stop-color="#28607e"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，八张共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#1d4a63" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#1d4a63" opacity=".75"/>
+  <g fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(366 52)">
+    <path d="M90 4C90 4 69 29 69 43a21 21 0 0 0 42 0C111 29 90 4 90 4Z" fill="#fffdf9" fill-opacity=".25"/>
+    <rect x="12" y="86" width="156" height="106" rx="12" fill="#fffdf9" fill-opacity=".14"/>
+    <path d="M38 113h104M38 139h104M38 165h104"/>
+  </g>
+</svg>

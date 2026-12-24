@@ -4,7 +4,7 @@ section: "guides"
 label: "租房"
 summary: "新墨西哥的租房规定写在《房东住户关系法》（UORRA）里，押金、维修、通知、退租都有规定。"
 city: "全州"
-order: 3
+order: 4
 links: [{"label": "新墨西哥法院：房东住户关系说明（PDF）", "url": "https://nmcourts.gov/wp-content/uploads/sites/22/2024/03/Owner-Resident-Relations-7_24_2023-1.pdf"}, {"label": "法院法律图书馆：房东房客资源指南（PDF）", "url": "https://lawlibrary.nmcourts.gov/wp-content/uploads/sites/34/2025/10/Resource-Guide_Landlord-Tenant_FINAL-2025.pdf"}]
 verified: 2026-12-14
 ---

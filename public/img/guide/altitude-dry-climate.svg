@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="高原 · 干燥">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#7a5f9e"/><stop offset="1" stop-color="#443566"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，八张共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#332750" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#332750" opacity=".75"/>
+  <g fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(374 48)">
+    <circle cx="86" cy="56" r="30" fill="#fffdf9" fill-opacity=".22"/>
+    <path d="M86 6v14M39 56H25M147 56h-14M50 20 40 10M122 20l10-10"/>
+    <path d="M6 186 L58 104 L92 148 L124 110 L178 186Z" fill="#fffdf9" fill-opacity=".14"/>
+  </g>
+</svg>

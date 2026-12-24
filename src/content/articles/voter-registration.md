@@ -4,7 +4,7 @@ section: "guides"
 label: "选举"
 summary: "新墨西哥居民、美国公民、下次选举时满 18 岁就可以登记。有州驾照或身份证可以网上办理。"
 city: "全州"
-order: 2
+order: 8
 links: [{"label": "新墨西哥州务卿：选民登记", "url": "https://www.sos.nm.gov/voting-and-elections/voter-registration-information/"}, {"label": "MVD：办驾照时一并登记", "url": "https://www.mvd.newmexico.gov/voter-registration/"}]
 verified: 2026-12-14
 ---

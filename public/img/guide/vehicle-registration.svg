@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="车辆 · MVD">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#3c5a8c"/><stop offset="1" stop-color="#22375a"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，八张共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#1a2a45" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#1a2a45" opacity=".75"/>
+  <g fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(358 70)">
+    <path d="M22 86 L40 40 Q45 28 58 28 H126 Q140 28 146 40 L166 82"/>
+    <rect x="6" y="82" width="176" height="34" rx="10" fill="#fffdf9" fill-opacity=".14"/>
+    <path d="M90 28v54"/>
+    <circle cx="50" cy="116" r="16"/>
+    <circle cx="138" cy="116" r="16"/>
+  </g>
+</svg>

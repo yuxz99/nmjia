@@ -24,7 +24,9 @@ export const mapsUrl = (q: string) =>
   'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
 export const cityKey = (c?: string) =>
-  ({ Albuquerque: 'abq', 'Santa Fe': 'sf', 'Las Cruces': 'lc' } as Record<string, string>)[c ?? ''] ?? 'other';
+  ({ Albuquerque: 'abq', 'Santa Fe': 'sf', 'Las Cruces': 'lc', 'Los Alamos': 'la' } as Record<string, string>)[
+    c ?? ''
+  ] ?? 'other';
 
 // 今天（构建时）之前的活动自动下架；日期待定的活动保留
 export const isUpcoming = (e: { date?: Date; dateTBD: boolean }) => {

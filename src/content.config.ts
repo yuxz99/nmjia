@@ -4,7 +4,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const city = z.enum(['Albuquerque', 'Santa Fe', 'Las Cruces', '全州', '其他']);
+const city = z.enum(['Albuquerque', 'Santa Fe', 'Las Cruces', 'Los Alamos', '全州', '其他']);
 const status = z.enum(['已核实', '需再核实']);
 const link = z.object({ label: z.string(), url: z.url() });
 

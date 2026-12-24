@@ -2,22 +2,33 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EventCard from '../../components/EventCard.astro';
-import { isUpcoming } from '../../lib/util';
+import { isUpcoming, cityKey } from '../../lib/util';
 
 const events = (await getCollection('events', ({ data }) => isUpcoming(data)))
   .sort((a, b) => (a.data.date?.valueOf() ?? Infinity) - (b.data.date?.valueOf() ?? Infinity));
+
+// 筛选按钮按真有活动的城市生成。写死一排城市的话，没有活动的那个点进去是一片空白，
+// 看着像坏了。新开一个城市只要有活动，按钮会自己出现。
+const CITIES = [
+  { key: 'abq', name: 'Albuquerque' },
+  { key: 'sf', name: 'Santa Fe' },
+  { key: 'lc', name: 'Las Cruces' },
+  { key: 'la', name: 'Los Alamos' },
+];
+const present = new Set(events.map((e) => cityKey(e.data.city)));
+const cities = CITIES.filter((c) => present.has(c.key));
 ---
 <Base title="本地活动" description="新墨西哥全州华人和社区活动日历：春节、中秋、学生会、图书馆、市政活动。">
   <div class="page-head" slot="hero">
     <div class="wrap"><h1>本地活动</h1><p>全州华人和社区活动，每周更新。过期活动自动下架。</p></div>
   </div>
   <section>
-    <div class="filters" role="group" aria-label="按城市筛选">
-      <button class="on" data-city="all">全部</button>
-      <button data-city="abq">Albuquerque</button>
-      <button data-city="sf">Santa Fe</button>
-      <button data-city="lc">Las Cruces</button>
-    </div>
+    {cities.length > 1 && (
+      <div class="filters" role="group" aria-label="按城市筛选">
+        <button class="on" data-city="all">全部</button>
+        {cities.map((c) => <button data-city={c.key}>{c.name}</button>)}
+      </div>
+    )}
     {events.length
       ? <div class="grid" id="event-list">{events.map((e) => <EventCard event={e} />)}</div>
       : <p class="empty">暂时没有活动。知道活动？<a href="/about/">告诉我们 →</a></p>}

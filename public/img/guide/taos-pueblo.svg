@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="陶斯普韦布洛">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#a86a42"/><stop offset="1" stop-color="#6b3f26"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="url(#bg)"/>
+  <!-- 远处山脊，与其余插画共用，让卡片成系列 -->
+  <path d="M0 243 L104 198 L163 225 L252 176 L329 228 L430 190 L521 232 L611 203 L700 238 L700 300 L0 300 Z"
+        fill="#4e2d1a" opacity=".5"/>
+  <path d="M0 266 L128 240 L246 262 L372 234 L498 264 L618 241 L700 259 L700 300 L0 300 Z"
+        fill="#4e2d1a" opacity=".75"/>
+  <g fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(366 55)">
+    <rect x="0" y="95" width="165" height="75" rx="4"/>
+    <rect x="20" y="35" width="105" height="60" rx="4"/>
+    <line x1="150" y1="95" x2="112" y2="20"/>
+    <line x1="166" y1="97" x2="128" y2="22"/>
+    <line x1="140.5" y1="76.2" x2="156.5" y2="78.2"/>
+    <line x1="131.0" y1="57.5" x2="147.0" y2="59.5"/>
+    <line x1="121.5" y1="38.8" x2="137.5" y2="40.8"/>
+  </g>
+</svg>

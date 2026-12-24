@@ -2,6 +2,7 @@
 // 文章模板的详情页：生活指南、旅游打卡、教育共用
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { cnDate } from '../lib/util';
 interface Props { article: CollectionEntry<'articles'> }
@@ -9,11 +10,14 @@ const { article } = Astro.props;
 const a = article.data;
 const { Content } = await render(article);
 const sectionName = { guides: '生活指南', travel: '旅游打卡', education: '教育' }[a.section];
+// 每篇文章自己的分享图：public/og/<id>.jpg，本地生成好提交进仓库（见 README）。
+// 没有就回退到全站通用的 og.png，Base 里有默认值，这里给 undefined 即可。
+const og = existsSync(`public/og/${article.id}.jpg`) ? `/og/${article.id}.jpg` : undefined;
 const shots = a.images ?? [];
 const hero = shots[0];
 const rest = shots.slice(1);
 ---
-<Base title={a.title} description={a.summary}>
+<Base title={a.title} description={a.summary} image={og}>
   <div class="page-head" slot="hero">
     <div class="wrap">
       <div class="crumb"><a href="/">首页</a> › <a href={`/${a.section}/`}>{sectionName}</a></div>

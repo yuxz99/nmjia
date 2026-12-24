@@ -13,10 +13,9 @@ npm run build      # 生成网站到 dist/，内容有错会在这一步报错
 ## 部署到 DigitalOcean
 
 1. 在 GitHub 新建仓库 `nmjia`，把这个文件夹推上去。
-2. 打开 `.do/app.yaml`，把 `YOUR_GITHUB_NAME` 换成你的 GitHub 用户名。
-3. DigitalOcean → Apps → Create App → 选 GitHub 仓库 `nmjia`。构建命令填 `npm ci && npm run build`，输出目录填 `dist`。
-4. 在 App 的 Settings → Domains 里添加 `nmjia.org`，按提示改域名的 DNS。
-5. 以后每次把改动合并到 `main` 分支，网站会自动重新发布。
+2. DigitalOcean → Apps → Create App → 选 GitHub 仓库 `nmjia`。构建命令填 `npm ci && npm run build`，输出目录填 `dist`。
+3. 在 App 的 Settings → Domains 里添加 `nmjia.org`，按提示改域名的 DNS。
+4. 以后每次把改动合并到 `main` 分支，网站会自动重新发布。
 
 ## 网站结构：5 种模板
 
@@ -30,7 +29,7 @@ npm run build      # 生成网站到 dist/，内容有错会在这一步报错
 
 每种模板的必填字段写在 `src/content.config.ts`。**漏填必填字段（比如活动的链接、核实日期），`npm run build` 会失败，网站不会发布。** 这是给 AI 写内容加的一道自动把关。
 
-投稿表和订阅的地址在 `src/lib/util.ts` 的 `SITE` 里，换成你的 Tally / Buttondown 地址。
+站名、域名、联系邮箱在 `src/lib/util.ts` 的 `SITE` 里。
 
 ## 怎么加内容（给人看，也给 AI 看）
 
@@ -71,6 +70,20 @@ status: "已核实"            # 已核实 / 需再核实
 ### 加一个商家或学校
 
 `src/content/directory/文件名.md`，`category` 选 超市 / 餐馆 / 中文学校 / 国际学生服务 / 学生会 / 社团。官网和地址至少填一个。
+
+## 分享图（Open Graph）
+
+发到微信、Twitter、Facebook 时显示的那张大图。每篇文章有自己的一张，存在 `public/og/<文件名>.jpg`，
+1200×630。有实拍照片的文章用首图，没有的用 `public/img/guide/<文件名>.svg` 那张插画。
+两样都没有就回退到全站通用的 `public/og.png`。
+
+**图片是提交进仓库的静态文件，构建时不会自动生成。** 新增文章、改标题、换首图之后要重跑：
+
+```bash
+PATH="/c/ProgramData/anaconda3/Library/bin:$PATH" python scripts/make-og-images.py
+```
+
+需要本机装 Microsoft Edge（当光栅化器）和 Python 的 pyyaml、Pillow。只在本地跑，CI 不需要。
 
 ## 每周 AI 工作流程
 

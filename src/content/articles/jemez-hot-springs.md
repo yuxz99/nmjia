@@ -12,14 +12,14 @@ images:
     alt: "Jemez Hot Springs 的矿物温泉池，池边是芦苇顶的木廊架，远处是峡谷崖壁"
     caption: "四个池子温度不同，池壁上那圈橙黄色是矿物质常年沉积出来的。"
   - src: "/img/jemez-soda-dam.jpg"
-    alt: "矿物沉积形成的天然坝体，岩壁上挂满冰柱，底下有水流过"
-    caption: "冬天的矿物坝体，岩壁上挂满冰柱。"
-  - src: "/img/jemez-creek-ice.jpg"
-    alt: "结冰的溪流，岸边和石头上覆着厚雪"
-    caption: "十二月的溪流，水面还没封死，石头上顶着一层雪。"
-  - src: "/img/jemez-canyon-river.jpg"
-    alt: "松林峡谷里的河流，两岸积雪，水底石头清晰可见"
-    caption: "两条河在峡谷里汇合，冬天水浅而清。"
+    alt: "Soda Dam：矿物沉积形成的天然坝体，岩壁上挂满冰柱，底下有水流过"
+    caption: "Soda Dam。矿物质经年沉积，把 Jemez 河拦出一道天然坝体，冬天整片岩壁挂满冰柱。"
+  - src: "/img/battleship-rock-creek-ice.jpg"
+    alt: "Battleship Rock 一带结冰的溪流，岸边和石头上覆着厚雪"
+    caption: "Battleship Rock 一带的溪流，十二月水面还没封死，石头上顶着一层雪。"
+  - src: "/img/battleship-rock-rivers.jpg"
+    alt: "Battleship Rock 野餐区附近，松林峡谷里两条河汇合，两岸积雪，水底石头清晰可见"
+    caption: "San Antonio 河与 East Fork Jemez 河在 Battleship Rock 汇合，冬天水浅而清。"
 links: [{"label": "Jemez Hot Springs 官网（票价与开放时间）", "url": "https://jemezhotsprings.com/"}, {"label": "Jemez Hot Springs：园区规定", "url": "https://jemezhotsprings.com/our-policy/"}, {"label": "Forest Service：Spence Hot Spring Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/spence-hot-spring-trailhead"}, {"label": "Forest Service：Battleship Rock 野餐区（当前为关闭状态）", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-picnic-site"}, {"label": "Forest Service：Battleship Rock Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-trailhead"}, {"label": "Santa Fe National Forest：实时通告与关闭信息", "url": "https://www.fs.usda.gov/r03/santafe/alerts"}, {"label": "CDC：温泉池健康提醒", "url": "https://www.cdc.gov/healthy-swimming/safety/what-you-can-do-to-stay-healthy-in-hot-tubs.html"}, {"label": "CDC：预防福氏耐格里阿米巴感染", "url": "https://www.cdc.gov/naegleria/prevention/index.html"}]
 verified: 2026-12-27
 ---
@@ -103,7 +103,7 @@ CDC 的说法：这种阿米巴**从鼻腔进入、再侵入脑部**，引起一
 
 ## Battleship Rock 和 East Fork 步道
 
-Battleship Rock 是一块 **200 英尺高**的火山岩，Forest Service 的描述是形似一艘军舰。San Antonio 河和 East Fork Jemez 河在野餐区这里汇合。
+Battleship Rock 是一块 **200 英尺高**的火山岩，Forest Service 的描述是形似一艘军舰。San Antonio 河和 East Fork Jemez 河在野餐区这里汇合 —— 本文后两张雪景就是这一带，冬天水浅见底，岸上积雪很厚。
 
 野餐区有 33 个带烤架的野餐位、无水厕所、铺装停车，无障碍通行 —— 不过目前是关闭状态，见本文开头。
 
@@ -117,9 +117,11 @@ Battleship Rock 是一块 **200 英尺高**的火山岩，Forest Service 的描�
 
 ## Soda Dam
 
-村子往北约一英里、NM-4 路边。矿物质经年沉积，把 Jemez 河拦出一道天然坝体，冬天整片岩壁挂满冰柱。
+村子往北约一英里、NM-4 路边，就在路旁，不用走路。矿物质经年沉积，把 Jemez 河拦出一道天然坝体。本文第二张照片就是这里 —— 冬天整片岩壁挂满冰柱，底下的水照样在流。
 
-Forest Service 的游憩站点列表里**查不到 Soda Dam** —— 所以停车怎么停、收不收费、有没有禁止攀爬或下水的规定，我都没能从官方页面核实到。现场按指示牌来。
+它是这一带最省事的一个打卡点：停车就在路边，看一眼几分钟的事，顺路进村泡温泉正合适。
+
+不过 Forest Service 的游憩站点列表里**查不到 Soda Dam** —— 所以停车位怎么算、收不收费、有没有禁止攀爬或下水的规定，我都没能从官方页面核实到。现场按指示牌来，岩面常年湿滑结冰，别往上爬。
 
 ## 开车
 

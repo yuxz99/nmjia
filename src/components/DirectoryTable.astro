@@ -10,6 +10,9 @@ const entries = [...Astro.props.entries].sort((a, b) =>
   order.indexOf(a.data.category) - order.indexOf(b.data.category) ||
   a.data.city.localeCompare(b.data.city) || a.data.name.localeCompare(b.data.name));
 const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address} ${d.city} NM`;
+// 「需再核实」以前只影响排序，页面上看不出来。19 条里有 12 条是这个状态，
+// 逐行写整句话太吵，所以用脚注：行内一个星号，表格下面统一解释一次。
+const hasUnverified = entries.some((e) => e.data.status !== '已核实');
 ---
 <div class="table-wrap">
   <table>
@@ -19,6 +22,7 @@ const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address
         <tr>
           <td>
             <a href={d.website ?? mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.name}</a>
+            {d.status !== '已核实' && <sup class="unver" title="信息来自公开来源，本站尚未逐项核实">*</sup>}
           </td>
           <td>{d.category}</td>
           <td>{d.city}</td>
@@ -33,3 +37,8 @@ const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address
     </tbody>
   </table>
 </div>
+{hasUnverified && (
+  <p class="table-note">
+    <span class="unver">*</span> 信息来自公开来源，本站尚未逐项核实。营业时间和电话变动较快，前往前请先确认。
+  </p>
+)}

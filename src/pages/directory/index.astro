@@ -11,10 +11,10 @@ const groups = [
 ---
 <Base title="华人商家目录" description="新墨西哥中餐馆、亚洲超市、华人社团，按城市分类，附地址和地图链接。">
   <div class="page-head" slot="hero">
-    <div class="wrap"><h1>华人商家目录</h1><p>逐条核实后收录。地址可点开地图导航。</p></div>
+    <div class="wrap"><h1>华人商家目录</h1><p>地址可点开地图导航。带 * 的条目信息来自公开来源，本站尚未逐项核实。</p></div>
   </div>
   <section>
     {groups.map((g) => <><h2 class="sub-h">{g.title}</h2><DirectoryTable entries={g.items.sort((a, b) => a.data.city.localeCompare(b.data.city))} /></>)}
-    <p class="meta" style="margin-top:12px">营业时间可能变化，请以商家公布为准。想收录您的店？<a href="/about/">提交信息 →</a></p>
+    <p class="meta" style="margin-top:12px">想收录您的店？<a href="/about/">提交信息 →</a></p>
   </section>
 </Base>

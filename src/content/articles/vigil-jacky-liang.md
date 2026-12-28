@@ -20,8 +20,6 @@ links: [{"label": "KOAT 7：New Mexico joined nationwide vigils to honor NYC che
 verified: 2026-12-28
 ---
 
-## 发生了什么
-
 梁杰财，Jacky Liang，在纽约布鲁克林做厨师。
 
 据 KOAT 报道，他在感恩节前夜于布鲁克林的一个地铁站被一群青少年殴打，12 月 4 日去世。

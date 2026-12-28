@@ -29,12 +29,12 @@ const events = defineCollection({
     .refine((e) => e.date || e.dateTBD, { message: '活动要么填 date，要么设 dateTBD: true' }),
 });
 
-// 2. 文章模板：生活指南、旅游打卡、教育共用
+// 2. 文章模板：生活指南、旅游打卡、教育、社区纪事共用
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
-    section: z.enum(['guides', 'travel', 'education']),
+    section: z.enum(['guides', 'travel', 'education', 'community']),
     label: z.string(), // 卡片上的小标签，例如 "驾照 · MVD"
     summary: z.string(),
     city: city.optional(),

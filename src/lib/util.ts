@@ -8,6 +8,7 @@ export const SITE = {
 export const NAV = [
   { href: '/events/', label: '本地活动' },
   { href: '/news/', label: '新闻摘要' },
+  { href: '/community/', label: '社区纪事' },
   { href: '/guides/', label: '生活指南' },
   { href: '/education/', label: '教育' },
   { href: '/directory/', label: '商家目录' },

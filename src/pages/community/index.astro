@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+const list = (await getCollection('articles', ({ data }) => data.section === 'community')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Base title="社区纪事" description="新墨西哥华人社区发生过的事：集会、纪念、互助，以及值得记下来的时刻。">
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <h1>社区纪事</h1>
+      <p>这里记下新墨西哥华人社区发生过的事。只写能核实的部分，每篇都附原始来源。</p>
+    </div>
+  </div>
+  <section>
+    <div class="grid">{list.map((a) => <ArticleCard article={a} />)}</div>
+  </section>
+</Base>

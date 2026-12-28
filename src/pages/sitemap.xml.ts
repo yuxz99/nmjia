@@ -1,6 +1,8 @@
 // 构建时生成 sitemap.xml。
 // 没用 @astrojs/sitemap，因为 CI 跑 npm ci，加依赖就得同步改 package-lock.json。
-// 这里零依赖，新增内容文件会自动进 sitemap，不用手动维护。
+// 这里零依赖：新增内容文件、以及新增的文章版块，都会自动进 sitemap。
+// 版块列表一定要从文章里推导，不能写死——写死过一次，加「社区纪事」时
+// 两个新页面就没进 sitemap，而且构建照样通过，不会报错提醒。
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
@@ -34,7 +36,9 @@ export const GET: APIRoute = async ({ site }) => {
   add('/privacy/');
   add('/directory/', newest(directory.map((d) => d.data.verified)));
 
-  for (const section of ['guides', 'travel', 'education']) {
+  // 文章实际用到哪些版块，就收哪些。排序只为输出稳定，免得每次构建顺序乱跳。
+  const sections = [...new Set(articles.map((a) => a.data.section))].sort();
+  for (const section of sections) {
     const list = bySection(section);
     add(`/${section}/`, newest(list.map((a) => a.data.verified)));
     for (const a of list) add(`/${section}/${a.id}/`, a.data.verified);

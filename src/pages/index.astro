@@ -13,6 +13,7 @@ const latestNews = (await getCollection('news')).sort((a, b) => b.data.date.valu
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 const guides = articles.filter((a) => a.data.section === 'guides').slice(0, 4);
 const travel = articles.filter((a) => a.data.section === 'travel').slice(0, 6);
+const community = articles.filter((a) => a.data.section === 'community').slice(0, 3);
 const dir = await getCollection('directory');
 const verifiedFirst = (a: typeof dir[number], b: typeof dir[number]) => (a.data.status === '已核实' ? 0 : 1) - (b.data.status === '已核实' ? 0 : 1);
 const schools = dir.filter((d) => ['中文学校', '国际学生服务', '学生会'].includes(d.data.category)).sort(verifiedFirst).slice(0, 4);
@@ -50,6 +51,13 @@ const shops = dir.filter((d) => ['超市', '餐馆'].includes(d.data.category)).
           </div>
         ))}
       </div>
+    </section>
+  )}
+
+  {community.length > 0 && (
+    <section id="community">
+      <div class="sec-head"><h2>社区纪事<small>记下发生过的事</small></h2><a class="more" href="/community/">全部 →</a></div>
+      <div class="grid">{community.map((a) => <ArticleCard article={a} />)}</div>
     </section>
   )}
 

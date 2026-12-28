@@ -20,17 +20,21 @@ images:
   - src: "/img/battleship-rock-rivers.jpg"
     alt: "Battleship Rock 野餐区附近，松林峡谷里两条河汇合，两岸积雪，水底石头清晰可见"
     caption: "San Antonio 河与 East Fork Jemez 河在 Battleship Rock 汇合，冬天水浅而清。"
-links: [{"label": "Jemez Hot Springs 官网（票价与开放时间）", "url": "https://jemezhotsprings.com/"}, {"label": "Jemez Hot Springs：园区规定", "url": "https://jemezhotsprings.com/our-policy/"}, {"label": "Forest Service：Spence Hot Spring Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/spence-hot-spring-trailhead"}, {"label": "Forest Service：Battleship Rock 野餐区（当前为关闭状态）", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-picnic-site"}, {"label": "Forest Service：Battleship Rock Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-trailhead"}, {"label": "Santa Fe National Forest：实时通告与关闭信息", "url": "https://www.fs.usda.gov/r03/santafe/alerts"}, {"label": "CDC：温泉池健康提醒", "url": "https://www.cdc.gov/healthy-swimming/safety/what-you-can-do-to-stay-healthy-in-hot-tubs.html"}, {"label": "CDC：预防福氏耐格里阿米巴感染", "url": "https://www.cdc.gov/naegleria/prevention/index.html"}]
+links: [{"label": "Jemez Hot Springs 官网（票价与开放时间）", "url": "https://jemezhotsprings.com/"}, {"label": "Jemez Hot Springs：园区规定", "url": "https://jemezhotsprings.com/our-policy/"}, {"label": "Forest Service：Spence Hot Spring Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/spence-hot-spring-trailhead"}, {"label": "Forest Service：Battleship Rock 野餐区（当前为关闭状态）", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-picnic-site"}, {"label": "Forest Service：Battleship Rock Trailhead", "url": "https://www.fs.usda.gov/r03/santafe/recreation/battleship-rock-trailhead"}, {"label": "Santa Fe National Forest：实时通告与关闭信息", "url": "https://www.fs.usda.gov/r03/santafe/alerts"}, {"label": "Jemez Ranger District：25 个站点的开关状态", "url": "https://www.fs.usda.gov/r03/santafe/recreation/jemez-ranger-district"}, {"label": "CDC：温泉池健康提醒", "url": "https://www.cdc.gov/healthy-swimming/safety/what-you-can-do-to-stay-healthy-in-hot-tubs.html"}, {"label": "CDC：预防福氏耐格里阿米巴感染", "url": "https://www.cdc.gov/naegleria/prevention/index.html"}]
 verified: 2026-12-27
 ---
 
-## 出发前先看这条：Battleship Rock 野餐区现在是关的
+## 出发前先看这条：Battleship Rock 的状态有点乱
 
-Forest Service 的站点状态页上，**Battleship Rock Picnic Site 标的是「Site Closed」**，页面最后更新日期是 2026 年 11 月 30 日。官方页面没有写关闭原因，也没写什么时候重开。
+Forest Service 的站点页上，**Battleship Rock Picnic Site 标的是「Site Closed」**，页面最后更新日期是 2026 年 11 月 30 日。官方没写关闭原因，也没写什么时候重开。Forest Service 的状态分类里本来还有「Temporarily Closed」和「Partially Closed」，这里用的是彻底的「Site Closed」。
 
-同一片地方的 **Battleship Rock Trailhead 是「Site Open」**（最后更新 2026 年 5 月 7 日）。这是两个分开管理的站点。
+但**同一片地方的 Battleship Rock Trailhead 是「Site Open」**（最后更新 2026 年 5 月 7 日），在野餐区北边，有自己的铺装停车场和旱厕。这是两个分开管理的站点。
 
-麻烦在于 Trailhead 那页写着「To access the East Fork Trail go through the picnic area」—— 进步道要穿过野餐区。野餐区关了之后步道怎么进，官网没有说明。**专程去走步道的话，出发前先看森林实时通告页，或者打电话问 Jemez Ranger District。**
+**本文投稿读者最近去过，人是进得去的** —— 本文后两张河边雪景就是那时候拍的。
+
+比较合理的解释是：野餐区的设施（33 个野餐位、烤架、那座凉亭）停用了，但北边 trailhead 的停车场照常开，河边照样到得了。不过 Trailhead 那页写着「To access the East Fork Trail go through the picnic area」—— 进步道要穿过野餐区，野餐区关了之后具体怎么走，官网没有说明。
+
+**所以：别指望野餐桌和烤架，但这一带不是完全去不了。** 专程去走 East Fork 步道的话，出发前查一下底下那个 Jemez Ranger District 页面，这一带 25 个站点的开关状态都在上面，官方会更新。
 
 ## Jemez Hot Springs：村里的收费温泉
 
@@ -105,15 +109,16 @@ CDC 的说法：这种阿米巴**从鼻腔进入、再侵入脑部**，引起一
 
 Battleship Rock 是一块 **200 英尺高**的火山岩，Forest Service 的描述是形似一艘军舰。San Antonio 河和 East Fork Jemez 河在野餐区这里汇合 —— 本文后两张雪景就是这一带，冬天水浅见底，岸上积雪很厚。
 
-野餐区有 33 个带烤架的野餐位、无水厕所、铺装停车，无障碍通行 —— 不过目前是关闭状态，见本文开头。
+野餐区有 33 个带烤架的野餐位、无水厕所、铺装停车，无障碍通行，还有一座家庭凉亭 —— 不过这些设施目前标的是关闭，见本文开头。开放时的规矩是日出到日落，只许用固定烤架里的木炭，不许过夜。
 
 **East Fork 步道（Forest Trail 137）** 从 Battleship Rock Trailhead 起，在 NM-4 边上、Jemez Springs 村往北约 5 英里：
 
 - 到 **McCauley Warm Spring 2 英里**；到 Jemez Falls Trailhead 4 英里；单程全长约 10 英里，终点是 Las Conchas Trailhead。
 - Forest Service 评为 moderately difficult，往 Jemez Falls 方向基本是上坡。
 - **收 $5 日票。** 官网建议**出发前就装好 Recreation.gov 的 app 并登录** —— 这样没有信号也能付款。峡谷里基本没信号，这条很实用。
-- 铺装停车、一个旱厕、步道信息牌。
-- 不许带玻璃容器。步道起点四分之一英里内不许过夜。
+- 铺装停车、一个旱厕、步道信息牌。**没有饮用水。**
+- 不许带玻璃容器。步道起点四分之一英里内不许过夜；backpack camping 要离 McCauley Warm Spring 400 英尺、离河流和泉眼 200 英尺以上。
+- Trailhead 坐标 **35.82810823, -106.64401342** —— 路边不好认的话按这个导航。
 
 ## Soda Dam
 

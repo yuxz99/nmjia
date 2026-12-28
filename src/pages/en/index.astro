@@ -1,0 +1,106 @@
+---
+// 全站唯一的英文页。写给看不懂中文、但需要判断这个站是什么的人：
+// 本地非营利、记者、学校和政府办公室。刻意不写价格、时间、数量这类会过期的东西，
+// 这一页写完就长期有效，不需要跟着中文内容一起维护。
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/util';
+
+const desc =
+  'nmjia.org is a Chinese-language community information site for New Mexico: local events, practical guides, news summaries and a directory of community organizations. How we verify what we publish, and how to reach us.';
+---
+<Base title="About (English)" description={desc} lang="en">
+  <div class="page-head en" slot="hero">
+    <div class="wrap">
+      <h1>About nmjia.org</h1>
+      <p>A Chinese-language community information site for New Mexico.</p>
+    </div>
+  </div>
+
+  <article class="prose en">
+    <p>
+      <strong>新墨之家</strong> (Xīn Mò Zhī Jiā, roughly “New Mexico Home”) gathers
+      local information for New Mexico’s Chinese-speaking residents and writes it up in
+      Chinese. It is an independent site, not affiliated with any government agency,
+      university or news organization, and it carries no advertising.
+    </p>
+    <p>
+      This page is the site’s only English page. Everything else is in Chinese — but
+      place names, street addresses, business names and organization names are kept in
+      English throughout, so readers can type them into a map or say them on the phone.
+    </p>
+
+    <h2>What we publish</h2>
+    <ul>
+      <li><strong>Local events</strong> — festivals, lectures, community gatherings.</li>
+      <li><strong>News digest</strong> — short Chinese summaries of New Mexico news that affects this community.</li>
+      <li><strong>Community record</strong> — accounts of things that happened here: gatherings, memorials, mutual aid.</li>
+      <li><strong>Living guides</strong> — how to do practical things in New Mexico: vehicle registration, gross receipts tax, swamp coolers, altitude and dry climate.</li>
+      <li><strong>Education</strong> — schools, programs and resources.</li>
+      <li><strong>Directory</strong> — grocery stores, restaurants, Chinese schools, international student services, student associations and community organizations.</li>
+      <li><strong>Travel</strong> — write-ups of places around the state.</li>
+    </ul>
+    <p>We cover Albuquerque, Santa Fe, Las Cruces and Los Alamos, plus statewide items.</p>
+
+    <h2>How we work</h2>
+    <ul>
+      <li>
+        We publish only what we can verify. Every entry links to an original source —
+        a government page, the organizer’s own site, or a news report.
+      </li>
+      <li>Every entry shows the date we last checked it.</li>
+      <li>
+        Where part of an event’s details comes from a third party and we could not
+        confirm it ourselves, we say so on the page and point readers to the organizer.
+      </li>
+      <li>
+        Drafts are AI-assisted. A person checks the facts against the sources before
+        anything goes up.
+      </li>
+      <li>
+        For news we write an original Chinese summary and link to the source. We do not
+        republish articles in full.
+      </li>
+      <li>
+        Photographs taken by other people are credited to the photographer. We do not
+        present AI-generated images as photographs.
+      </li>
+      <li>We correct mistakes, and we say when a page was corrected.</li>
+    </ul>
+
+    <h2>If you run an event, a business or an organization</h2>
+    <p>
+      We are glad to list you, and there is no charge. Send us a link we can check —
+      your own website, event page or registration page. Without a source we usually
+      cannot publish it.
+    </p>
+
+    <h2>For reporters and partner organizations</h2>
+    <p>
+      If you need to reach us about something on this site — a correction, a photo
+      credit, a permissions question, or working together on outreach to
+      Chinese-speaking residents — write to us at the address below. We read English.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      The site has no accounts, no logins and no visitor tracking. The one exception is
+      the submission form on our contact page, which is embedded from a third-party
+      service. The full
+      <a href="/privacy/" lang="zh-CN">privacy policy</a> is in Chinese.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+
+    <h2>Please note</h2>
+    <p>
+      Information here is for general reference. For taxes, immigration, health
+      insurance and legal matters, official government sources and qualified
+      professionals take precedence over anything on this site.
+    </p>
+
+    <p><a class="go" href="/" lang="zh-CN">回到中文首页 →</a></p>
+  </article>
+</Base>

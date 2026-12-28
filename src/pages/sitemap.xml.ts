@@ -34,6 +34,7 @@ export const GET: APIRoute = async ({ site }) => {
   add('/', newest(all));
   add('/about/');
   add('/privacy/');
+  add('/en/'); // 全站唯一的英文页
   add('/directory/', newest(directory.map((d) => d.data.verified)));
 
   // 文章实际用到哪些版块，就收哪些。排序只为输出稳定，免得每次构建顺序乱跳。

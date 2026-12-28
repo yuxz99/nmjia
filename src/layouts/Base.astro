@@ -3,8 +3,11 @@
 import '../styles/global.css';
 import { SITE, NAV } from '../lib/util';
 
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = SITE.description, image = '/og.png' } = Astro.props;
+// lang 默认中文。英文页（/en/）传 'en'，<html lang> 和 og:locale 要跟着变，
+// 不然读屏软件会用中文发音去念英文，搜索引擎也会把这页当中文页。
+interface Props { title?: string; description?: string; image?: string; lang?: string }
+const { title, description = SITE.description, image = '/og.png', lang = 'zh-CN' } = Astro.props;
+const ogLocale = lang === 'zh-CN' ? 'zh_CN' : 'en_US';
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · 新墨西哥华人信息平台`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
@@ -12,7 +15,7 @@ const canonical = new URL(path, Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +33,7 @@ const ogImage = new URL(image, Astro.site);
   <meta property="og:url" content={canonical}>
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
-  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale" content={ogLocale}>
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,7 +45,7 @@ const ogImage = new URL(image, Astro.site);
   <meta name="twitter:image" content={ogImage}>
 </head>
 <body>
-<header>
+<header lang={lang === 'zh-CN' ? undefined : 'zh-CN'}>
   <div class="wrap bar">
     <a class="brand" href="/"><b>{SITE.name}</b><span>{SITE.domain}</span></a>
     <nav>
@@ -62,7 +65,7 @@ const ogImage = new URL(image, Astro.site);
   <slot />
 </main>
 
-<footer>
+<footer lang={lang === 'zh-CN' ? undefined : 'zh-CN'}>
   <div class="wrap">
     <div class="cols">
       <div>
@@ -81,7 +84,7 @@ const ogImage = new URL(image, Astro.site);
     </div>
     <div class="disclaimer">
       本站信息仅供参考。报税、移民、医保、法律相关内容请以政府官方网站和专业人士意见为准。
-      © {new Date().getFullYear()} {SITE.name} {SITE.domain} · <a href="/privacy/">隐私政策</a>
+      © {new Date().getFullYear()} {SITE.name} {SITE.domain} · <a href="/privacy/">隐私政策</a> · <a href="/en/" lang="en">English</a>
     </div>
   </div>
 </footer>

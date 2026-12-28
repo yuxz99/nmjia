@@ -183,5 +183,11 @@
   .verified{font-size:13px;color:var(--muted);margin:12px 0 0}
   .empty{color:var(--muted);background:var(--white);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 20px}
   .sub-h{font-family:var(--serif);font-size:20px;margin:32px 0 12px}
+  /* 英文页：中文字体（PingFang / 雅黑）的拉丁字形撑不住整段英文，
+     单独给 .en 换成拉丁字体优先，后面仍留中文字体兜底中英混排 */
+  .en{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,var(--sans)}
+  .en h1,.en h2,.en h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+  .en p,.en li{max-width:68ch}
+
   @media (max-width:760px){.prose{padding:18px}.facts{grid-template-columns:1fr}.facts dt{margin-top:6px}}
   td:nth-child(2),td:nth-child(3){white-space:nowrap}

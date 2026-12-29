@@ -38,7 +38,9 @@ const pageUrl = (e: CollectionEntry<'directory'>) =>
             {d.hours && <><br /><span class="hours">{d.hours}</span></>}
             {d.phone && <><br /><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></>}
             {d.email && <><br /><a href={`mailto:${d.email}`}>{d.email}</a></>}
-            {own && <><br /><a href={own}>详细介绍 →</a></>}
+            {own && d.website && (
+              <><br /><a href={d.website} target="_blank" rel="noopener">官网 →</a></>
+            )}
           </td>
         </tr>
       ); })}

@@ -10,7 +10,7 @@ const entries = [...Astro.props.entries].sort((a, b) =>
   order.indexOf(a.data.category) - order.indexOf(b.data.category) ||
   a.data.city.localeCompare(b.data.city) || a.data.name.localeCompare(b.data.name));
 const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address} ${d.city} NM`;
-// 「需再核实」以前只影响排序，页面上看不出来。19 条里有 12 条是这个状态，
+// 「需再核实」以前只影响排序，页面上看不出来。这个状态的条目往往占一大半，
 // 逐行写整句话太吵，所以用脚注：行内一个星号，表格下面统一解释一次。
 const hasUnverified = entries.some((e) => e.data.status !== '已核实');
 ---
@@ -29,6 +29,7 @@ const hasUnverified = entries.some((e) => e.data.status !== '已核实');
           <td>{d.address ? <a href={mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.address}</a> : '—'}</td>
           <td>
             {d.note}
+            {d.hours && <><br /><span class="hours">{d.hours}</span></>}
             {d.phone && <><br /><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></>}
             {d.email && <><br /><a href={`mailto:${d.email}`}>{d.email}</a></>}
           </td>

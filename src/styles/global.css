@@ -102,6 +102,7 @@
   /* 目录里「需再核实」的脚注标记 */
   .unver{color:var(--clay);font-weight:700}
   .table-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+  .hours{color:var(--turq)}
 
   /* 旅游打卡 */
   .spot{padding:0;overflow:hidden}

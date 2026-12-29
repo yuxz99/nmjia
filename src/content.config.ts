@@ -82,6 +82,9 @@ const directory = defineCollection({
       address: z.string().optional(),
       phone: z.string().optional(),
       email: z.string().optional(),
+      // 营业时间只在能从官方来源抄到时才填，否则留空——
+      // 宁可不写，也不要写一个从聚合站抄来的、可能是错的时间。
+      hours: z.string().optional(),
       website: z.url().optional(),
       note: z.string().optional(),
       verified: z.coerce.date(),

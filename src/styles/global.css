@@ -99,6 +99,11 @@
   th{background:var(--adobe);font-weight:600}
   tr:last-child td{border-bottom:none}
   .table-wrap{overflow-x:auto}
+  /* 正文里 markdown 写的表格：同样要躲开文件末尾那条 td nowrap，
+     否则整句中文撑成一行，窄屏直接溢出 */
+  .prose table{margin:18px 0}
+  .prose table td{white-space:normal}
+
   /* 招牌菜中英对照表：窄屏规则给第 2、3 列加了 nowrap（文件末尾那条），
      权重跟 .dishes td 一样又排在后面，所以这里要连 nth-child 一起写才压得住 */
   .dishes td:nth-child(2),.dishes td:nth-child(3){white-space:normal}

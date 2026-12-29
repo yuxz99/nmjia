@@ -4,7 +4,7 @@ section: "guides"
 label: "毛收入税 · GRT"
 summary: "新墨西哥没有销售税，取而代之的是毛收入税。法律上由商家交，服务收入也算，而且不能扣营业成本。"
 city: "全州"
-order: 7
+order: 8
 links: [{"label": "税务局：GRT 总览", "url": "https://www.tax.newmexico.gov/businesses/gross-receipts-overview/"}, {"label": "税务局：谁要登记", "url": "https://www.tax.newmexico.gov/businesses/who-must-register-a-business/"}, {"label": "税务局：按地址查税率（官方地图）", "url": "https://www.tax.newmexico.gov/governments/gross-receipts-location-code-and-tax-rate-map/"}, {"label": "TAP 在线办税系统", "url": "https://tap.state.nm.us/TAP/"}]
 verified: 2026-12-23
 ---

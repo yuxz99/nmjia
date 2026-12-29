@@ -33,12 +33,17 @@ const og = existsSync(`public/og/${entry.id}.jpg`) ? `/og/${entry.id}.jpg` : und
 const shots = d.images ?? [];
 const hero = shots[0];
 const rest = shots.slice(1);
+// 服务类条目归 /services/，其余归 /directory/，面包屑和返回链接跟着变
+const SERVICE_CATS = ['法律援助', '报税会计', '地产经纪', '保险', '生活服务'];
+const isService = SERVICE_CATS.includes(d.category);
+const backUrl = isService ? '/services/' : '/directory/';
+const backLabel = isService ? '华人服务' : '商家目录';
 const desc = d.summary ?? d.note ?? `${d.city} 的${d.category}：地址、电话、营业时间与招牌菜。`;
 ---
 <Base title={d.name} description={desc} image={og}>
   <div class="page-head" slot="hero">
     <div class="wrap">
-      <div class="crumb"><a href="/">首页</a> › <a href="/directory/">商家目录</a></div>
+      <div class="crumb"><a href="/">首页</a> › <a href={backUrl}>{backLabel}</a></div>
       <h1>{d.name}</h1>
       <p>{d.summary ?? `${d.city} · ${d.category}`}</p>
     </div>
@@ -119,6 +124,6 @@ const desc = d.summary ?? d.note ?? `${d.city} 的${d.category}：地址、电�
         ? '。本页信息来自公开来源，本站尚未逐项核实，前往前请先致电确认。'
         : '。营业时间和菜单可能变动，以店家公布为准。'}
     </p>
-    <p class="meta" style="margin-top:14px"><a href="/directory/">← 回到商家目录</a></p>
+    <p class="meta" style="margin-top:14px"><a href={backUrl}>← 回到{backLabel}</a></p>
   </article>
 </Base>

@@ -36,6 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
   add('/privacy/');
   add('/en/'); // 全站唯一的英文页
   add('/directory/', newest(directory.map((d) => d.data.verified)));
+  add('/services/', newest(directory.map((d) => d.data.verified)));
   // 正文非空的商家有独立页，跟 pages/directory/[id].astro 的条件保持一致
   for (const d of directory.filter((e) => (e.body ?? '').trim().length > 0)) {
     add(`/directory/${d.id}/`, d.data.verified);

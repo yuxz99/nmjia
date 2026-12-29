@@ -12,6 +12,7 @@ export const NAV = [
   { href: '/guides/', label: '生活指南' },
   { href: '/education/', label: '教育' },
   { href: '/directory/', label: '商家目录' },
+  { href: '/services/', label: '华人服务' },
   { href: '/travel/', label: '旅游打卡' },
   { href: '/about/', label: '关于·投稿' },
 ];

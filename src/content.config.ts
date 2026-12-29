@@ -77,7 +77,12 @@ const directory = defineCollection({
   schema: z
     .object({
       name: z.string(),
-      category: z.enum(['超市', '餐馆', '中文学校', '国际学生服务', '学生会', '社团']),
+      // 前六类进 /directory/，后面几类进 /services/。
+      // 加新类别时记得同步改那两个页面的分组，否则条目会写进来却哪儿都不显示。
+      category: z.enum([
+        '超市', '餐馆', '中文学校', '国际学生服务', '学生会', '社团',
+        '法律援助', '报税会计', '地产经纪', '保险', '生活服务',
+      ]),
       city,
       address: z.string().optional(),
       phone: z.string().optional(),

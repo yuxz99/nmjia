@@ -1,0 +1,107 @@
+---
+// 华人服务目录。跟 /directory/ 用同一个 collection，按 category 分流：
+// 商家类（超市、餐馆、社团…）留在 /directory/，服务类在这里。
+// 新增类别时两个页面都要改，content.config.ts 的枚举注释里也写了。
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DirectoryTable from '../../components/DirectoryTable.astro';
+
+const SERVICE_CATS = ['法律援助', '报税会计', '地产经纪', '保险', '生活服务'];
+const all = await getCollection('directory', ({ data }) => SERVICE_CATS.includes(data.category));
+const groups = [
+  { title: '法律援助', items: all.filter((d) => d.data.category === '法律援助') },
+  { title: '报税与会计', items: all.filter((d) => d.data.category === '报税会计') },
+  { title: '地产经纪', items: all.filter((d) => d.data.category === '地产经纪') },
+  { title: '保险', items: all.filter((d) => d.data.category === '保险') },
+  { title: '生活服务', items: all.filter((d) => d.data.category === '生活服务') },
+].filter((g) => g.items.length);
+---
+<Base
+  title="华人服务"
+  description="新墨西哥提供中文服务的法律援助、报税、地产、保险等机构，附官方执照查询入口。"
+>
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <h1>华人服务</h1>
+      <p>提供中文服务的机构和专业人士。这一栏刚开始收录，欢迎推荐。</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sub-h">找人之前，先花两分钟查执照</h2>
+    <div class="prose">
+      <p>
+        地产经纪、报税、保险、装修，在新墨西哥都要执照，而执照状态是<strong>公开可查</strong>的。
+        下面几个都是官方入口，不是第三方网站，查之前不用注册：
+      </p>
+      <ul>
+        <li>
+          <strong>地产经纪、针灸中医、咨询师等</strong>——
+          <a href="https://nmrldlpi.my.site.com/bcd/s/rld-public-search?language=en_US" target="_blank" rel="noopener">新墨西哥州监管与执照厅（RLD）执照查询</a>。
+          页面自己写明这是<strong>一手记录</strong>（primary source），可以直接用来核验。
+        </li>
+        <li>
+          <strong>报税的人</strong>——
+          <a href="https://irs.treasury.gov/rpo/rpo.jsf" target="_blank" rel="noopener">国税局（IRS）有资质报税人名录</a>，可按邮编查。
+          要注意：<strong>这个名录不全</strong>，只收有专业资质（律师、CPA、enrolled agent）或完成 IRS 年度培训的人。不在名录上不等于不合法，但在名录上是个硬证据。
+        </li>
+        <li>
+          <strong>装修、水电等承包商</strong>——
+          <a href="https://public.psiexams.com/search.jsp" target="_blank" rel="noopener">建筑业司（CID）执照查询</a>。
+        </li>
+        <li>
+          <strong>房贷经纪</strong>——
+          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a>（全国统一系统）。
+        </li>
+        <li>
+          <strong>卖股票、基金、理财产品的</strong>——
+          <a href="https://brokercheck.finra.org/" target="_blank" rel="noopener">FINRA BrokerCheck</a>，能查到过往的处罚记录。
+        </li>
+      </ul>
+      <p class="meta">
+        以上入口都是从
+        <a href="https://www.rld.nm.gov/about-us/public-information-hub/verify-a-license/" target="_blank" rel="noopener">RLD 官方「Verify a License」页面</a>
+        和 IRS 官网上找到的，2026 年 12 月 29 日核对可用。
+      </p>
+    </div>
+
+    {groups.map((g) => (
+      <>
+        <h2 class="sub-h">{g.title}</h2>
+        <DirectoryTable entries={g.items.sort((a, b) => a.data.city.localeCompare(b.data.city))} />
+      </>
+    ))}
+
+    <h2 class="sub-h">还有这些</h2>
+    <div class="prose">
+      <p>
+        <a href="/directory/">商家目录</a>里的
+        <strong>新墨西哥亚裔家庭中心</strong>
+        也提供法律咨询与代理、心理咨询和资源转介，<strong>馆内服务全部免费</strong>，
+        工作人员会普通话和粤语。不确定该找谁的时候，可以先打给他们问转介。
+      </p>
+      <p>
+        报税季如果收入不高，国税局的
+        <a href="https://irs.treasury.gov/freetaxprep/" target="_blank" rel="noopener">VITA 免费报税点</a>
+        按邮编能查到最近的站点，由受训志愿者帮着报。
+      </p>
+    </div>
+
+    <h2 class="sub-h">关于这一栏</h2>
+    <div class="prose">
+      <p>
+        <strong>本站不收转介费，也不从任何交易里抽成。</strong>
+        收录与否跟有没有付钱无关；以后如果出现付费推广位，会单独标明「推广」，并且不会排在已核实条目前面。
+      </p>
+      <p>
+        <strong>列出来不等于我们推荐。</strong>
+        这里只记录「这家说自己提供中文服务」这件事，服务好不好、价钱公不公道，要您自己判断。
+        涉及钱和法律的事，签字之前先查执照、先要书面报价。
+      </p>
+      <p class="meta">
+        想推荐一位会中文的经纪、会计、律师或师傅？<a href="/about/">把名字和联系方式发给我们 →</a>
+        我们会先跟本人确认，再核对执照，然后才收录。
+      </p>
+    </div>
+  </section>
+</Base>

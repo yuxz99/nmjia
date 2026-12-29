@@ -99,6 +99,11 @@
   th{background:var(--adobe);font-weight:600}
   tr:last-child td{border-bottom:none}
   .table-wrap{overflow-x:auto}
+  /* 招牌菜中英对照表：窄屏规则给第 2、3 列加了 nowrap（文件末尾那条），
+     权重跟 .dishes td 一样又排在后面，所以这里要连 nth-child 一起写才压得住 */
+  .dishes td:nth-child(2),.dishes td:nth-child(3){white-space:normal}
+  .dishes td:first-child{white-space:nowrap}
+
   /* 目录里「需再核实」的脚注标记 */
   .unver{color:var(--clay);font-weight:700}
   .table-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6}

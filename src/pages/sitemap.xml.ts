@@ -36,6 +36,10 @@ export const GET: APIRoute = async ({ site }) => {
   add('/privacy/');
   add('/en/'); // 全站唯一的英文页
   add('/directory/', newest(directory.map((d) => d.data.verified)));
+  // 正文非空的商家有独立页，跟 pages/directory/[id].astro 的条件保持一致
+  for (const d of directory.filter((e) => (e.body ?? '').trim().length > 0)) {
+    add(`/directory/${d.id}/`, d.data.verified);
+  }
 
   // 文章实际用到哪些版块，就收哪些。排序只为输出稳定，免得每次构建顺序乱跳。
   const sections = [...new Set(articles.map((a) => a.data.section))].sort();

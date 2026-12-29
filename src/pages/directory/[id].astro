@@ -1,0 +1,124 @@
+---
+// 商家详情页。目录里绝大多数条目只是表格里的一行；
+// 正文写了内容的条目（通常还会填 summary、dishes、images），
+// 这里给它单独生成一页 /directory/<id>/。
+import { getCollection, render } from 'astro:content';
+import { existsSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { cnDate, mapsUrl } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const all = await getCollection('directory');
+  // 正文为空 = 不做独立页，避免生成一堆只有一行字的空页面
+  const withPage = all.filter((entry) => (entry.body ?? '').trim().length > 0);
+
+  // sitemap 出过一次事：版块列表写死，漏了两个页面，构建却照样通过。
+  // 这里设一道同类的保险：填了 summary 或 dishes 就是打算做页面的，
+  // 如果它没被认出来（比如以后 entry.body 的行为变了），直接让构建失败，
+  // 而不是悄悄少发几页。
+  const intended = all.filter((e) => e.data.summary || e.data.dishes?.length);
+  const missed = intended.filter((e) => !withPage.includes(e));
+  if (missed.length) {
+    throw new Error(
+      `这些商家填了 summary / dishes，却没生成页面（正文是不是空的？）：${missed.map((e) => e.id).join(', ')}`,
+    );
+  }
+  return withPage.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const where = [d.name, d.address, d.city, 'NM'].filter(Boolean).join(' ');
+const og = existsSync(`public/og/${entry.id}.jpg`) ? `/og/${entry.id}.jpg` : undefined;
+const shots = d.images ?? [];
+const hero = shots[0];
+const rest = shots.slice(1);
+const desc = d.summary ?? d.note ?? `${d.city} 的${d.category}：地址、电话、营业时间与招牌菜。`;
+---
+<Base title={d.name} description={desc} image={og}>
+  <div class="page-head" slot="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="/">首页</a> › <a href="/directory/">商家目录</a></div>
+      <h1>{d.name}</h1>
+      <p>{d.summary ?? `${d.city} · ${d.category}`}</p>
+    </div>
+  </div>
+
+  <dl class="facts">
+    {d.address && (
+      <>
+        <dt>地址</dt>
+        <dd><a href={mapsUrl(where)} target="_blank" rel="noopener">{d.address}，{d.city}</a></dd>
+      </>
+    )}
+    {d.hours && <><dt>营业时间</dt><dd>{d.hours}</dd></>}
+    {d.phone && (
+      <>
+        <dt>电话</dt>
+        <dd><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></dd>
+      </>
+    )}
+    {d.website && (
+      <>
+        <dt>官网</dt>
+        <dd><a href={d.website} target="_blank" rel="noopener">{new URL(d.website).host} →</a></dd>
+      </>
+    )}
+  </dl>
+
+  <article class="prose">
+    {hero && (
+      <figure class="hero-img">
+        <img src={hero.src} alt={hero.alt} decoding="async" />
+        {hero.caption && <figcaption>{hero.caption}</figcaption>}
+      </figure>
+    )}
+
+    <Content />
+
+    {d.dishes && d.dishes.length > 0 && (
+      <>
+        <h2>招牌菜中英对照</h2>
+        <p class="meta">菜单上印的是英文，照着「菜单上写的」这一列点就行。</p>
+        <div class="table-wrap">
+          <table class="dishes">
+            <thead><tr><th>中文名</th><th>菜单上写的</th><th>说明</th></tr></thead>
+            <tbody>
+              {d.dishes.map((x) => (
+                <tr><td><strong>{x.zh}</strong></td><td>{x.en}</td><td>{x.note ?? '—'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+
+    {rest.length > 0 && (
+      <div class="shots" style={`columns:${Math.min(rest.length, 3)} 240px`}>
+        {rest.map((p) => (
+          <figure>
+            <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+            {p.caption && <figcaption>{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+
+    {d.links && d.links.length > 0 && (
+      <>
+        <h2>官方链接</h2>
+        <ul class="links">
+          {d.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} →</a></li>)}
+        </ul>
+      </>
+    )}
+
+    <p class="verified">
+      最后核实：{cnDate(d.verified)}
+      {d.status === '需再核实'
+        ? '。本页信息来自公开来源，本站尚未逐项核实，前往前请先致电确认。'
+        : '。营业时间和菜单可能变动，以店家公布为准。'}
+    </p>
+    <p class="meta" style="margin-top:14px"><a href="/directory/">← 回到商家目录</a></p>
+  </article>
+</Base>

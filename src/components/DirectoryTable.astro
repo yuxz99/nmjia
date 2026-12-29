@@ -13,15 +13,21 @@ const mapQ = (d: CollectionEntry<'directory'>['data']) => `${d.name} ${d.address
 // 「需再核实」以前只影响排序，页面上看不出来。这个状态的条目往往占一大半，
 // 逐行写整句话太吵，所以用脚注：行内一个星号，表格下面统一解释一次。
 const hasUnverified = entries.some((e) => e.data.status !== '已核实');
+// 正文写了内容的条目有自己的页面（见 pages/directory/[id].astro）。
+// 有页面就先进站内页，没有才跳官网或地图。
+const pageUrl = (e: CollectionEntry<'directory'>) =>
+  (e.body ?? '').trim().length > 0 ? `/directory/${e.id}/` : null;
 ---
 <div class="table-wrap">
   <table>
     <thead><tr><th>名称</th><th>类型</th><th>城市</th><th>地址</th><th>说明</th></tr></thead>
     <tbody>
-      {entries.map(({ data: d }) => (
+      {entries.map((e) => { const d = e.data; const own = pageUrl(e); return (
         <tr>
           <td>
-            <a href={d.website ?? mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.name}</a>
+            {own
+              ? <a href={own}>{d.name}</a>
+              : <a href={d.website ?? mapsUrl(mapQ(d))} target="_blank" rel="noopener">{d.name}</a>}
             {d.status !== '已核实' && <sup class="unver" title="信息来自公开来源，本站尚未逐项核实">*</sup>}
           </td>
           <td>{d.category}</td>
@@ -32,9 +38,10 @@ const hasUnverified = entries.some((e) => e.data.status !== '已核实');
             {d.hours && <><br /><span class="hours">{d.hours}</span></>}
             {d.phone && <><br /><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></>}
             {d.email && <><br /><a href={`mailto:${d.email}`}>{d.email}</a></>}
+            {own && <><br /><a href={own}>详细介绍 →</a></>}
           </td>
         </tr>
-      ))}
+      ); })}
     </tbody>
   </table>
 </div>

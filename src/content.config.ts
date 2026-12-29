@@ -87,6 +87,19 @@ const directory = defineCollection({
       hours: z.string().optional(),
       website: z.url().optional(),
       note: z.string().optional(),
+      // 下面四项只有要做独立页面的条目才填。正文（--- 之后）写了东西，
+      // 构建时就会生成 /directory/<id>/，目录表格里的店名自动改指向那一页。
+      // 只填前面那些字段、正文留空的条目，跟以前一样只是表格里的一行。
+      summary: z.string().optional(), // 一句话，用在页头和分享摘要
+      // 招牌菜中英对照。菜单上印的是英文，这一栏是这些页面最有用的东西：
+      // en 必须照抄菜单原文，不要自己翻译回去。
+      dishes: z
+        .array(z.object({ zh: z.string(), en: z.string(), note: z.string().optional() }))
+        .optional(),
+      images: z
+        .array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }))
+        .optional(),
+      links: z.array(link).optional(), // 官网之外的来源，例如菜单 PDF、订餐页
       verified: z.coerce.date(),
       status,
     })

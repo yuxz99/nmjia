@@ -5,19 +5,19 @@ label: "点菜 · 中餐馆"
 summary: "本地中餐馆大多备着两份菜单：一份给美国客人，一份是自己人吃的。先认出后者，比会认菜名更要紧。"
 city: "全州"
 order: 7
-links: [{"label": "Ming Dynasty 官网（点心菜单）", "url": "https://sites.google.com/view/mingdynastyabq/dim-sum-menu"}, {"label": "Tasty Noodles & Dumplings 官网", "url": "https://www.tastynoodlesanddumplings.com/"}, {"label": "East Ocean 官网", "url": "https://www.eastoceanalbq.com/"}, {"label": "Red Chilli House 川湘园 官网", "url": "https://www.redchillihousenm.com/"}, {"label": "Fan Tang 官网", "url": "https://www.fan-tang.com/"}]
+links: [{"label": "Ming Dynasty 官网（点心菜单）", "url": "https://sites.google.com/view/mingdynastyabq/dim-sum-menu"}, {"label": "Tasty Noodles & Dumplings 官网", "url": "https://www.tastynoodlesanddumplings.com/"}, {"label": "East Ocean 官网", "url": "https://www.eastoceanalbq.com/"}, {"label": "Red Chilli House 川湘园 官网", "url": "https://www.redchillihousenm.com/"}, {"label": "Rising Star Chinese Eatery 官网", "url": "https://www.risingstarchineseeatery.com/"}, {"label": "Great China 官网", "url": "https://www.albuquerquegreatchina.com/"}, {"label": "Fan Tang 官网", "url": "https://www.fan-tang.com/"}]
 verified: 2026-12-29
 ---
 
 ## 一份菜单，两拨客人
 
-我们逐家核对了 Albuquerque 几家中餐馆的官方菜单，发现一件挺一致的事：**它们几乎都把菜单分成了两半。**
+我们逐家核对了 Albuquerque 七家中餐馆的官方菜单，发现一件事：**其中五家把菜单分成了两半。**
 
 一半是美式中餐——左宗棠鸡、橙皮鸡、酸甜肉、Crab Rangoon、Combination Dinner。另一半才是厨师真正的手艺。
 
 这不是糊弄人。在一个华人不多的州开餐馆，光靠同胞的生意撑不住，前一半菜单是活下去的基础。但这意味着，**你走进去随手翻开菜单，翻到的大概率是给美国客人准备的那一页。**
 
-我们核对过的五家，分法是这样的：
+七家的分法是这样的：
 
 | 餐馆 | 给美国客人的那区 | 真东西在哪一区 |
 | --- | --- | --- |
@@ -25,9 +25,13 @@ verified: 2026-12-29
 | [Tasty Noodles & Dumplings](/directory/tasty-noodles-dumplings/) | E 区 Entrées | **S 区 Chef's Special** |
 | [East Ocean 东海](/directory/east-ocean/) | Egg Foo Young、Combination Dinner | **Traditional Chinese Food** |
 | [Red Chilli House 川湘园](/directory/red-chilli-house/) | American Chinese | **Signature Dish** |
+| [Rising Star](/directory/rising-star/) | 菜单主体 | **Chef's Specialties**（只有十道） |
+| [Great China](/directory/great-china/) | 整份菜单 | **没有** |
 | [Fan Tang](/directory/fan-tang/) | 整家都是亚洲融合菜 | —— |
 
-后面两家干脆把区名直接印在菜单上了，一点都不藏着。
+川湘园和东海干脆把区名直接印在菜单上了，一点都不藏着。
+
+**但也不是每家都这样。** Great China 从开胃菜到主菜全是美式中餐，连它的「Chef Specialities」也是，没有留给自己人的那一半；Rising Star 的那一半只有十道菜。认这条规律有用，可别拿它当定律——**有些店就是不做那种菜，不是藏起来了。**
 
 ## 怎么认出那一区
 
@@ -68,8 +72,8 @@ verified: 2026-12-29
 | [East Ocean 东海](/directory/east-ocean/) | 周一 | **周日下午 3:00 才开门** |
 | [Ming Dynasty](/directory/ming-dynasty/) | 周二、周三 | 推车点心只有**周六日 11:00–13:30** |
 | [Red Chilli House 川湘园](/directory/red-chilli-house/) | 周二 | 周日 12:00–20:30 |
-| Rising Star | 周日 | 周一、周六 20:30 关门 |
-| Great China | 周日 | |
+| [Rising Star](/directory/rising-star/) | 周日 | 周一、周六 20:30 关门 |
+| [Great China](/directory/great-china/) | 周日 | 周五、周六 21:30 关门 |
 | [Fan Tang](/directory/fan-tang/) | 不休 | 周日 12:00 才开 |
 
 **周日尤其要查。** 七家里有两家周日整天不开，另外三家周日的时间和平时不一样。
@@ -84,6 +88,6 @@ verified: 2026-12-29
 
 **「Chinese restaurant」不等于中餐馆。** Fan Tang 是亚洲融合菜，同一份菜单上有泰式炒河粉和越南粉。想吃地道中餐别走错；想带不吃辣的同事吃饭，它反而合适。
 
-具体每家点什么、哪道菜的英文叫什么，我们整理在[商家目录](/directory/)里，五家有单独的页面和招牌菜中英对照表。
+具体每家点什么、哪道菜的英文叫什么，我们整理在[商家目录](/directory/)里，七家都有单独的页面和招牌菜中英对照表。
 
 > 本文的菜单分区、菜名对照和营业时间，均来自各店自己的官网或官方在线点餐页，2026 年 12 月 29 日核对。菜单和营业时间变动频繁，出发前请以店家公布为准。

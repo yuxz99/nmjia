@@ -6,7 +6,7 @@ export const SITE = {
   // Cloudflare Web Analytics 的 beacon token。留空 = 全站不加载任何统计脚本，
   // 隐私政策也会自动写回「不做访客追踪」。填上才开始统计。
   // 这个 token 本来就要出现在每个页面的 HTML 里，是公开值，不是密钥。
-  analytics: '',
+  analytics: '36e8aa5a1fb0468d8d70f7fcff471a06',
 };
 
 export const NAV = [

@@ -99,7 +99,7 @@ const ogImage = new URL(image, Astro.site);
     Cloudflare Web Analytics 不用 Cookie，所以不需要 Cookie 提示条。 */}
 {SITE.analytics && (
   <Fragment
-    set:html={`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.analytics}"}'></script>`}
+    set:html={`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.analytics}"}'></script>`}
   />
 )}
 </body>

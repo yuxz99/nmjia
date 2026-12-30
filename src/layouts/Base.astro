@@ -95,5 +95,12 @@ const ogImage = new URL(image, Astro.site);
   btn?.addEventListener('click', () => menu?.classList.toggle('open'));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
 </script>
+{/* 访问统计。SITE.analytics 为空时这一整段不会出现在页面上。
+    Cloudflare Web Analytics 不用 Cookie，所以不需要 Cookie 提示条。 */}
+{SITE.analytics && (
+  <Fragment
+    set:html={`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.analytics}"}'></script>`}
+  />
+)}
 </body>
 </html>
